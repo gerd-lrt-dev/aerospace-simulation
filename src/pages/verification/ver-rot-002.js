@@ -156,7 +156,7 @@ export default function VerRot002() {
           <pre className="verificationCode"><code>{testNames.map(name => 'VER_ROT_002_GyroscopicRotation.' + name).join('\n') + '\n\nReported local result: 72/72 tests passed'}</code></pre>
           <p>Individual execution residuals and a CI log were not supplied; the result above is the reported local acceptance run.</p>
           <div className="verificationLinks">
-            <Link className="verificationButton secondary" href={sourceRoot + 'VER-ROT-002_Verification_Test_Case_Expanded.md'}>Open test specification</Link>
+            <Link className="verificationButton secondary" href={sourceRoot + 'VER-ROT-002_Verification_Report.pdf'}>Open verification report (PDF)</Link>
             <Link className="verificationTextLink" href={sourceRoot + 'VER_ROT_002_GyroscopicDerivative.cpp'}>View C++ test source</Link>
           </div>
         </section>
