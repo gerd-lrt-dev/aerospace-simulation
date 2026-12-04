@@ -1,23 +1,65 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.home { overflow: hidden; }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: min(820px, 85vh); display: flex; align-items: center;
+  background: #070e1b; color: #f3f7ff; padding: 5rem 1.5rem;
 }
-
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.backdrop {
+  position: absolute; inset: -3%; z-index: -3;
+  background: linear-gradient(90deg, rgba(5,12,25,.94), rgba(5,12,25,.76) 48%, rgba(5,12,25,.45)), url('/img/hero-orbiter.png') center / cover no-repeat;
+  animation: drift 22s ease-in-out infinite alternate;
 }
-
-.buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.grid {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-image: linear-gradient(rgba(141,185,235,.07) 1px, transparent 1px), linear-gradient(90deg,rgba(141,185,235,.07) 1px,transparent 1px);
+  background-size: 64px 64px; mask-image: linear-gradient(90deg,transparent 30%, black);
 }
+.orbitScene { position: absolute; z-index: -1; right: 3%; top: 5%; width: min(48vw, 680px); aspect-ratio: 1; pointer-events: none; opacity: .65; }
+.orbit, .orbitSecondary { position: absolute; inset: 8%; border: 1px solid rgba(133,194,255,.25); border-radius: 50%; animation: orbit 32s linear infinite; }
+.orbitSecondary { inset: 24%; border-style: dashed; animation-duration: 23s; animation-direction: reverse; }
+.orbit i, .orbitSecondary i { position: absolute; top: -3px; left: 50%; width: 7px; height: 7px; background: #9cdaff; border-radius: 50%; box-shadow: 0 0 16px #75caff; }
+.inner { width: 100%; max-width: 1220px; margin: auto; display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items: center; gap: clamp(2rem,6vw,6rem); }
+.intro { min-width: 0; }
+.eyebrow, .statusLabel, .sectionLabel { font-size: .75rem; font-weight: 700; letter-spacing: .15em; color: #a7d6ff; margin: 0 0 1.2rem; }
+.logoTitle { margin: 0 0 1.6rem; }
+.logo { display: block; width: min(100%, 620px); height: auto; filter: drop-shadow(0 8px 24px rgba(0,0,0,.4)); }
+.headline { font-size: clamp(1.65rem,3vw,2.7rem); font-weight: 650; line-height: 1.18; letter-spacing: -.025em; margin: 0 0 1rem; }
+.description { font-size: 1.1rem; line-height: 1.7; color: #c6d3e4; max-width: 43rem; }
+.actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 2rem; }
+.primary, .secondary { display: inline-flex; gap: .7rem; align-items: center; padding: .8rem 1.15rem; border-radius: 7px; font-weight: 650; color: #fff; text-decoration: none; transition: background .2s, transform .2s; }
+.primary { background: #245cc4; border: 1px solid #6597f0; }
+.secondary { border: 1px solid #7086a4; background: rgba(8,19,37,.65); }
+.primary:hover, .secondary:hover { color: white; text-decoration: none; transform: translateY(-2px); background: #3269c9; }
+.primary:focus-visible, .secondary:focus-visible { outline: 2px solid #b8e3ff; outline-offset: 4px; }
+.status { padding: clamp(1.1rem,3vw,2rem); background: rgba(8,19,36,.86); border: 1px solid rgba(144,188,234,.3); border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.statusLabel { display: flex; align-items: center; gap: .65rem; }
+.dot { display: inline-block; width: 8px; height: 8px; background: #76caff; border-radius: 50%; box-shadow: 0 0 12px #76caff; }
+.version { font-size: clamp(2.4rem,4vw,3.8rem); line-height: 1; font-weight: 700; letter-spacing: -.05em; margin: 0 0 .7rem; }
+.version span { font-size: .55em; color: #a7d6ff; font-weight: 400; }
+.status h2 { font-size: 1.35rem; margin-bottom: 1.5rem; }
+.statusLine { display: flex; justify-content: space-between; gap: .8rem; align-items: baseline; padding: .85rem 0; border-top: 1px solid rgba(180,205,235,.16); font-size: .85rem; color: #c6d3e4; }
+.statusLine strong { color: #a9dec9; text-align: right; }
+.statusLine .active { color: #a7d6ff; }
+.statusNote { font-size: .8rem; color: #b0bfd2; margin: 1rem 0 0; }
+.credit { position: absolute; bottom: .7rem; right: 1rem; font-size: .7rem; color: #d3deeb; background: rgba(0,0,0,.5); padding: .2rem .5rem; border-radius: 4px; }
+.capabilities { max-width: 1268px; margin: auto; padding: 3.5rem 1.5rem 4rem; }
+.sectionLabel { color: var(--ifm-color-primary); }
+.capabilities h2 { font-size: clamp(1.5rem,3vw,2.2rem); margin-bottom: 1.7rem; }
+.cards { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+.card { border: 1px solid var(--ifm-color-emphasis-300); border-radius: 12px; padding: 1.3rem; background: var(--ifm-background-surface-color); transition: transform .2s, border-color .2s; }
+.card:hover { transform: translateY(-4px); border-color: var(--ifm-color-primary); }
+.number { font-size: .8rem; color: var(--ifm-color-primary); font-family: monospace; }
+.card h3 { font-size: 1.1rem; margin: .7rem 0; }
+.card p { font-size: .92rem; color: var(--ifm-color-emphasis-700); margin: 0; }
+.intro > *, .status { animation: reveal .7s ease-out backwards; }
+.logoTitle { animation-delay: .08s; }
+.headline { animation-delay: .16s; }
+.description { animation-delay: .24s; }
+.actions { animation-delay: .32s; }
+.status { animation-delay: .25s; }
+@keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.07) translate(-1%,1%); } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@media (max-width: 996px) { .hero { min-height: auto; padding: 4rem 1.5rem; } .inner { grid-template-columns: 1fr; gap: 2rem; } .status { max-width: 560px; } .cards { grid-template-columns: repeat(2,minmax(0,1fr)); } .orbitScene { width: 75vw; opacity: .35; } }
+@media (max-width: 560px) { .hero { padding: 3rem 1rem; } .cards { grid-template-columns: 1fr; } .description { font-size: 1rem; } .actions > a { width: 100%; justify-content: center; } .capabilities { padding: 2.5rem 1rem; } }
+@media (prefers-reduced-motion: reduce) { .backdrop, .orbit, .orbitSecondary, .intro > *, .status { animation: none; } .primary, .secondary, .card { transition: none; } .primary:hover, .secondary:hover, .card:hover { transform: none; } }
