@@ -54,20 +54,20 @@ export default function VerificationOverview() {
           <h2>SDF Light Verification Progress</h2>
           <p>
             Release verification progress is tracked against the planned T03–T15 verification
-            workstream. Eight of thirteen tasks are currently complete.
+            workstream. Nine of thirteen tasks are technically complete, including the merged and locally verified T08.
           </p>
 
-          <div className="verificationProgress" aria-label="SDF Light verification progress: 62 percent">
+          <div className="verificationProgress" aria-label="SDF Light verification progress: 69 percent">
             <div className="verificationProgressHeader">
-              <strong>8 / 13 tasks complete</strong>
-              <span>62%</span>
+              <strong>9 / 13 tasks complete</strong>
+              <span>69%</span>
             </div>
             <div className="verificationProgressTrack">
-              <div className="verificationProgressFill" style={{width: '61.5%'}} />
+              <div className="verificationProgressFill" style={{width: '69.2%'}} />
             </div>
             <div className="verificationProgressFooter">
-              <span>Completed: T03, T04, T05, T06, T07, T13, T14, T15</span>
-              <span>Open: T08–T12</span>
+              <span>Completed: T03, T04, T05, T06, T07, T08, T13, T14, T15</span>
+              <span>Remaining: T09–T12</span>
             </div>
           </div>
         </section>
@@ -118,6 +118,32 @@ export default function VerificationOverview() {
               </dl>
               <div className="verificationLinks">
                 <Link className="verificationButton" to="/verification/ver-rot-001">
+                  View verification case
+                </Link>
+                <Link className="verificationTextLink" to="/mathematics/rotationalDynamics">
+                  Open mathematical model
+                </Link>
+              </div>
+            </article>
+
+            <article className="verificationCard verificationCardPass">
+              <div className="verificationCardHeader">
+                <span className="verificationId">VER-ROT-002</span>
+                <span className="verificationStatus">PASS</span>
+              </div>
+              <h3>Torque-Free Gyroscopic Rotation</h3>
+              <p>
+                Verifies nonlinear multi-axis gyroscopic coupling, angular velocity evolution,
+                rotational energy and angular momentum conservation, quaternion normalization,
+                and first-order timestep convergence for an asymmetric rigid body.
+              </p>
+              <dl className="verificationMeta">
+                <div><dt>Domain</dt><dd>Rotational dynamics</dd></div>
+                <div><dt>Reference</dt><dd>Analytical + independent DOP853 + invariants</dd></div>
+                <div><dt>Execution</dt><dd>6 automated tests / CTest</dd></div>
+              </dl>
+              <div className="verificationLinks">
+                <Link className="verificationButton" to="/verification/ver-rot-002">
                   View verification case
                 </Link>
                 <Link className="verificationTextLink" to="/mathematics/rotationalDynamics">
@@ -358,10 +384,11 @@ export default function VerificationOverview() {
           <h2>Current Verification Baseline</h2>
           <p>
             The current SDF Light verification baseline covers free translational motion,
-            principal-axis rigid-body rotation, the complete implemented coordinate-frame
+            principal-axis and torque-free gyroscopic rotation, the complete implemented coordinate-frame
             chain, and propulsion force/torque generation. These automated cases are
             maintained as permanent regression evidence and are executed through GoogleTest
-            and CTest.
+            and CTest. The latest maintainer-reported local acceptance run passed all 72 tests,
+            including the six VER-ROT-002 cases.
           </p>
         </section>
 
