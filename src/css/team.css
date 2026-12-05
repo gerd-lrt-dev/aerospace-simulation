@@ -218,3 +218,202 @@
     padding: 1.6rem;
   }
 }
+
+
+/* =========================
+   Team Detail Profile
+   ========================= */
+
+.teamProfile {
+  max-width: 1000px;
+}
+
+.teamProfileBack,
+.teamProfileTextLink {
+  color: #5da9ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.teamProfileBack {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.teamProfileHero {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.teamProfilePortrait {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.teamProfileEyebrow,
+.teamProfileIndex {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #5da9ff;
+  margin-bottom: 0.65rem;
+}
+
+.teamProfileHero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0 0 0.5rem;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.teamProfileHero p,
+.teamProfileSection p,
+.teamProfileSection li {
+  color: #cfcfcf;
+  line-height: 1.7;
+}
+
+.teamProfileHero .teamProfileDegree {
+  margin-bottom: 0.35rem;
+  font-size: 1.05rem;
+}
+
+.teamProfileHero .teamProfileRole {
+  color: #eaeaea;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.teamProfileLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.4rem;
+  margin-top: 1.25rem;
+}
+
+.teamProfileSection {
+  padding: 2.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.teamProfileSection h2 {
+  color: #fff;
+  font-size: 1.65rem;
+  margin-bottom: 1.2rem;
+}
+
+.teamProfileSection h3 {
+  color: #eaeaea;
+  font-size: 1.15rem;
+  margin-bottom: 0.55rem;
+}
+
+.teamProfileSection p {
+  max-width: 800px;
+}
+
+.teamProfileGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.teamProfileSkill {
+  padding: 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.teamProfileSkill p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.teamProfileAcademic {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 1.3rem;
+}
+
+.teamProfileYear {
+  color: #5da9ff;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.teamProfileResponsibilities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.teamProfileResponsibilities li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 0.5rem 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.teamProfileResponsibilities strong {
+  color: #eaeaea;
+}
+
+.teamProfileVision {
+  border: 1px solid rgba(93, 169, 255, 0.22);
+  border-radius: 14px;
+  background: rgba(93, 169, 255, 0.045);
+  padding: 2rem;
+  margin-top: 1.5rem;
+}
+
+.teamProfileVision p:last-child {
+  margin-bottom: 0;
+}
+
+.teamProfileDisclaimer {
+  margin-top: 2rem;
+  color: #9aa0a6;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .teamProfileHero {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  .teamProfilePortrait {
+    width: 150px;
+  }
+
+  .teamProfileGrid,
+  .teamProfileAcademic,
+  .teamProfileResponsibilities li {
+    grid-template-columns: 1fr;
+  }
+
+  .teamProfileAcademic {
+    gap: 0.5rem;
+  }
+
+  .teamProfileSection {
+    padding: 1.75rem 0;
+  }
+
+  .teamProfileVision {
+    padding: 1.3rem;
+  }
+}
