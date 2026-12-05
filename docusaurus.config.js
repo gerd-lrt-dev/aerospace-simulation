@@ -5,7 +5,7 @@ import { themes as prismThemes } from 'prism-react-renderer';
 const config = {
   title: 'Spaceflight Dynamics Framework',
   tagline: 'Open-source spacecraft dynamics simulation and control systems',
-  favicon: 'img/About/logo.png',
+  favicon: 'img/About/sdf-favicon.ico',
 
   future: {
     v4: true,
