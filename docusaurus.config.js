@@ -5,7 +5,19 @@ import { themes as prismThemes } from 'prism-react-renderer';
 const config = {
   title: 'Spaceflight Dynamics Framework',
   tagline: 'Open-source spacecraft dynamics simulation and control systems',
-  favicon: 'img/About/sdf-favicon.ico',
+  // Primary PNG favicon with conventional ICO and Apple touch alternatives.
+  favicon: 'favicon.png',
+
+  headTags: [
+    {
+      tagName: 'link',
+      attributes: { rel: 'icon', href: '/favicon.ico', type: 'image/x-icon' },
+    },
+    {
+      tagName: 'link',
+      attributes: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
+    },
+  ],
 
   future: {
     v4: true,
