@@ -25,7 +25,7 @@ export default function AIEngineering() {
           <p>
             The use of AI within the project is not intended to replace engineering
             decisions, architectural ownership, or technical understanding. Instead,
-            AI is used as an <strong>engineering acceleration and structuring tool</strong>
+            AI is used as an <strong>engineering acceleration and structuring tool</strong>{' '}
             that supports iteration speed, documentation quality, architecture exploration,
             brainstorming, and workflow efficiency.
           </p>
