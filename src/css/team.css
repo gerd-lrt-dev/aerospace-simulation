@@ -417,3 +417,25 @@
     padding: 1.3rem;
   }
 }
+
+
+/* Research-aligned team overview. */
+.teamSectionHeading {
+  font-size: 1.65rem;
+  margin-bottom: 1.25rem;
+}
+.teamCard .contact .teamCardEmail {
+  color: #5da9ff;
+  overflow-wrap: anywhere;
+}
+.teamGrid {
+  margin-bottom: 1.5rem;
+}
+.teamSharedContact {
+  color: #cfcfcf;
+  margin-bottom: 3rem;
+  overflow-wrap: anywhere;
+}
+.teamSharedContact a {
+  color: #5da9ff;
+}

@@ -7,38 +7,40 @@ export default function Team() {
   return (
     <Layout
       title="Team | Spaceflight Dynamics Framework"
-      description="Core contributors, project leadership, and open-source collaboration within the Spaceflight Dynamics Framework">
+      description="Meet the SDF core team and explore opportunities for open scientific and engineering collaboration.">
 
       <main className="teamContainer">
 
         <section className="teamIntro">
 
+          <span className="teamProfileEyebrow">People behind SDF</span>
           <h1>Team</h1>
 
           <p>
-            <strong>Spaceflight Dynamics Framework (SDF)</strong> is currently
-            developed as a focused open-source aerospace engineering and
-            simulation project combining spacecraft dynamics, propulsion
-            modeling, guidance and control systems, telemetry workflows,
-            and modular software architecture.
+            The <strong>Spaceflight Dynamics Framework (SDF)</strong> brings together
+            aerospace engineering, software development and computational research
+            in an independent open-source project.
           </p>
 
           <p>
-            The project originated as a lunar landing simulation and is evolving
-            toward a broader research-oriented framework for spacecraft dynamics
-            experimentation, frontend/backend decoupling, telemetry-driven
-            analysis, and future autonomous flight applications.
+            Our shared mission is to develop a transparent, extensible simulation
+            environment for scientific investigations of spacecraft dynamics,
+            numerical methods, guidance and control. The existing engineering
+            foundation is being qualified through systematic verification, while
+            scientific questions will increasingly shape future development.
           </p>
 
           <p>
-            Development follows an open engineering philosophy with emphasis on
-            transparency, modularity, reproducibility, and contribution-friendly
-            architecture design.
+            The core team coordinates development and technical review. We welcome
+            contributions from researchers, engineers, students and software
+            developers, including those who wish to participate in research
+            without writing production code.
           </p>
 
         </section>
 
-        <section className="teamGrid">
+        <h2 className="teamSectionHeading">Core Team</h2>
+        <section className="teamGrid" aria-label="Core team members">
 
           <Link to="/team/gerd" className="teamCard">
 
@@ -62,9 +64,7 @@ export default function Team() {
             <div className="contact">
               <span>Email:</span>
 
-              <a href="mailto:info@aerospace-simulation.dev">
-                info@aerospace-simulation.dev
-              </a>
+              <span className="teamCardEmail">info@aerospace-simulation.dev</span>
             </div>
 
             <ul>
@@ -102,9 +102,7 @@ export default function Team() {
           <div className="contact">
             <span>Email:</span>
 
-              <a href="mailto:info@aerospace-simulation.dev">
-                info@aerospace-simulation.dev
-              </a>
+              <span className="teamCardEmail">info@aerospace-simulation.dev</span>
           </div>
 
           <ul>
@@ -120,27 +118,32 @@ export default function Team() {
 
         </section>
 
+        <p className="teamSharedContact">Project contact: <a href="mailto:info@aerospace-simulation.dev">info@aerospace-simulation.dev</a></p>
+
         <section className="teamRecruiting">
 
-          <h2>Open-Source Collaboration</h2>
+          <span className="teamProfileEyebrow">Open Science · Open Source</span>
+          <h2>Scientific and Engineering Collaboration</h2>
 
           <p>
-            SDF is currently transitioning toward a more collaborative
-            open-source development model. Contributions in simulation,
-            control theory, aerospace software engineering, telemetry,
-            ROS integration, frontend systems, optimization, and
-            spacecraft dynamics are highly welcome.
+            Scientific research and software engineering are complementary
+            contributions to SDF. Research proposals, mathematical model reviews,
+            numerical investigations, scientific manuscripts and reproduction of
+            results are as welcome as implementation, verification and documentation.
           </p>
 
           <p>
-            The framework is intentionally structured around modular
-            subsystem boundaries to make contribution, experimentation,
-            and future architectural evolution easier.
+            Scientific contributors do not need to be members of the core
+            development team. Contributions and scientific authorship should be
+            credited according to the actual work performed on each investigation.
+            Explore the research questions or get in touch to discuss an idea.
           </p>
 
-          <Link className="recruitButton" to="/recruiting">
-            Explore Collaboration
-          </Link>
+          <div className="teamProfileLinks">
+            <Link className="recruitButton" to="/recruiting">Explore Collaboration</Link>
+            <Link className="teamProfileTextLink" to="/research/questions">Research Questions →</Link>
+            <Link className="teamProfileTextLink" to="/research/reports">Scientific Reports →</Link>
+          </div>
 
         </section>
 

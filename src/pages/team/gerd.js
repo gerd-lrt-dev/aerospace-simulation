@@ -114,6 +114,10 @@ export default function GerdProfile() {
             investigate spacecraft dynamics, challenge assumptions and contribute to the
             further development of the framework.
           </p>
+          <div className="teamProfileLinks">
+            <Link className="teamProfileTextLink" to="/research">Explore the research programme →</Link>
+            <Link className="teamProfileTextLink" to="/research/questions/sr01">First planned investigation (SR01) →</Link>
+          </div>
         </section>
 
         <footer className="teamProfileDisclaimer">
