@@ -146,7 +146,7 @@ const config = {
 
         {
           to: '/ai-assisted-engineering',
-          label: 'AI-Assisted Engineering',
+          label: 'AI-Assisted Engineering & Research',
           position: 'left',
         },
 

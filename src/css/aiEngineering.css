@@ -53,3 +53,51 @@
     font-size: 1rem;
   }
 }
+
+/* Scientific research policy and reusable disclosure example. */
+.aiPolicyEyebrow {
+  display: block;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #5da9ff;
+}
+.aiPolicyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.aiPolicyCard,
+.aiDisclosure {
+  min-width: 0;
+  padding: 1.3rem;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  background: rgba(255,255,255,.04);
+}
+.aiPolicyCard h3 {
+  font-size: 1.2rem;
+  margin: .6rem 0 .75rem;
+}
+.aiPolicyCard p,
+.aiDisclosure p {
+  font-size: 1rem;
+  margin-bottom: .7rem;
+}
+.aiPolicyCard p:last-child,
+.aiDisclosure p:last-child {
+  margin-bottom: 0;
+}
+.aiContainer .aiPolicyNote {
+  font-size: .95rem;
+  color: #b8c5d6;
+}
+.aiContainer section[id] {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+.aiDisclosure { margin: 1rem 0; }
+@media (max-width: 700px) {
+  .aiPolicyGrid { grid-template-columns: 1fr; }
+}
