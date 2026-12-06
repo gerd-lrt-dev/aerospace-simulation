@@ -321,8 +321,8 @@ export default function About() {
         <section className="aboutSection aboutCenteredSection">
           <span className="aboutSectionKicker">RESEARCH ROADMAP</span>
           <h2>Qualify the foundation. Expand through research.</h2>
-          <p className="aboutSectionLead">The following stages describe the intended strategic direction, not a claim that planned capabilities or releases are already available.</p>
-          <div className="aboutCardGrid aboutAudienceGrid">
+          <p className="aboutSectionLead">Our initial scientific focus is nonlinear spacecraft dynamics in multi-body gravitational environments. The following stages describe the intended strategic direction, not a claim that planned capabilities or releases are already available.</p>
+          <div className="aboutCardGrid aboutCapabilityGrid">
             <article className="aboutCard aboutCapabilityCard">
               <span className="aboutCardKicker">v0.1 · CURRENT</span>
               <h3>SDF Light</h3>
@@ -330,13 +330,18 @@ export default function About() {
             </article>
             <article className="aboutCard aboutCapabilityCard">
               <span className="aboutCardKicker">v0.2 · PLANNED</span>
-              <h3>Extend the foundation</h3>
-              <p>Use SR01 and its numerical baseline to inform advanced integration methods. Expand the research scope toward Earth–Moon–spacecraft multi-body dynamics, subject to engineering and verification work.</p>
+              <h3>Numerical integration &amp; first report</h3>
+              <p>Introduce RK4 integration, extend verification and prepare the initial Scientific Report (SR01), using the existing numerical baseline to inform further development.</p>
             </article>
             <article className="aboutCard aboutCapabilityCard">
               <span className="aboutCardKicker">v1.0 · STRATEGIC TARGET</span>
-              <h3>Research-driven development</h3>
-              <p>Establish scientific investigations as the principal driver of new framework capabilities, with traceable engineering tasks and reproducible scientific reports.</p>
+              <h3>Multi-Body Dynamics Foundation</h3>
+              <p>Establish generalized gravitational dynamics, initially demonstrated in the Earth–Moon–spacecraft system. This milestone provides the mathematical and computational foundation for multi-body research.</p>
+            </article>
+            <article className="aboutCard aboutCapabilityCard">
+              <span className="aboutCardKicker">v1.x · RESEARCH-DRIVEN</span>
+              <h3>Nonlinear spacecraft dynamics</h3>
+              <p>Extend the framework for nonlinear dynamics, stability analysis and higher-fidelity models according to scientific need rather than feature count.</p>
             </article>
           </div>
         </section>

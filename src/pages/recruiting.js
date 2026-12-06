@@ -327,12 +327,20 @@ return ( <Layout
         connects the existing Euler-based baseline to future numerical integration work.
       </p>
       <p>
-        Release v0.2 is intended to extend the technical foundation, including
-        numerical methods and planned Earth–Moon–spacecraft multi-body dynamics.
-        From v1.0, scientific questions are intended to become the principal
-        driver of new framework capabilities.
+        SDF Light v0.2 is planned to introduce RK4 integration, extended
+        verification and an initial Scientific Report. The subsequent SDF v1.0
+        milestone, Multi-Body Dynamics Foundation, establishes generalized
+        gravitational dynamics, initially demonstrated in the Earth–Moon–spacecraft
+        system. Future development will be guided by scientific need.
       </p>
-      <p>See <Link to="/research">Research</Link> and <Link to="/verification">Verification</Link> for the current investigation and engineering evidence.</p>
+      <p>
+        We welcome scientific exchange and academic collaboration on orbital
+        stability, gravitational perturbations, numerical accuracy, trajectory
+        sensitivity and coupled spacecraft dynamics. These are planned research
+        directions, not claims of currently implemented capabilities.
+      </p>
+      <p>Explore the <Link to="/research#research-direction">scientific research direction</Link>{' '}
+        and <Link to="/verification">verification evidence</Link> for further context.</p>
 
     </section>
 
