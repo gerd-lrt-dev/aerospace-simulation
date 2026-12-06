@@ -14,138 +14,51 @@ export default function AIEngineering() {
         <h1>AI-Assisted Engineering &amp; Research</h1>
 
         <section className="aiIntro">
-
           <p>
-            The <strong>Spaceflight Dynamics Framework (SDF)</strong> is developed
-            using a modern AI-assisted engineering workflow that combines classical
-            software engineering, aerospace simulation development, and large-language-model-supported
-            collaboration.
+            Large language models (LLMs) are an integral part of the engineering
+            workflow within the <strong>Spaceflight Dynamics Framework (SDF)</strong>.
+            Alongside development environments, numerical libraries, version control
+            and automated testing, they form part of our modern engineering toolset.
           </p>
-
           <p>
-            The use of AI within the project is not intended to replace engineering
-            decisions, architectural ownership, or technical understanding. Instead,
-            AI is used as an <strong>engineering acceleration and structuring tool</strong>{' '}
-            that supports iteration speed, documentation quality, architecture exploration,
-            brainstorming, and workflow efficiency.
+            SDF has grown into a substantial simulation framework with automated
+            verification, extensive technical documentation and a dedicated website.
+            To date, the vast majority of this work has been carried out by a single
+            developer. AI-assisted workflows have helped sustain this pace of
+            development by reducing repetitive work, accelerating technical
+            exploration and supporting work across multiple engineering disciplines.
           </p>
-
-          <p>
-            AI assistance can also include drafting code, test cases, analysis scripts and
-            technical documentation. Such contributions are subject to the same engineering
-            review, testing and traceability requirements as other contributions. The project
-            team remains accountable for the resulting software and scientific work.
-          </p>
-
-          <p>
-            AI support is therefore integrated as part of a pragmatic engineering workflow:
-            repetitive work can be accelerated, documentation quality can be improved,
-            architectural ideas can be explored faster, and implementation concepts can be
-            discussed interactively while engineering ownership and validation remain human-driven.
-          </p>
-
         </section>
 
-        <section className="aiSection">
-
-          <h2>Why AI-Assisted Engineering &amp; Research?</h2>
-
+        <section className="aiSection" id="llm-usage">
+          <h2>Where LLMs Are Used Today</h2>
           <p>
-            Modern engineering workflows are evolving rapidly. Large language models and
-            AI-supported tooling are increasingly becoming part of software development,
-            systems engineering, documentation workflows, and technical communication.
+            The following areas describe how LLMs are currently integrated into
+            the development and research preparation workflows of SDF.
           </p>
-
+          <div className="aiPolicyGrid">
+            {[
+              ['01', 'Software Engineering & Implementation', 'Drafting and reviewing C++ and React code, exploring implementation alternatives, debugging, refactoring, and developing supporting scripts and tools.'],
+              ['02', 'Architecture & System Design', 'Discussing subsystem responsibilities, interface boundaries, DTOs, runtime data flow and architectural alternatives.'],
+              ['03', 'Mathematical Modelling', 'Discussing physical models, equations, coordinate transformations and control laws; exploring derivations, assumptions and numerical approaches.'],
+              ['04', 'Numerical Analysis & Verification', 'Preparing analytical reference cases, test specifications, automated tests, numerical cross-checks and analysis scripts.'],
+              ['05', 'Scientific Research Preparation', 'Formulating research questions and hypotheses, exploring candidate methodologies, identifying literature search directions and planning reproducible numerical investigations.'],
+              ['06', 'Documentation & Website Development', 'Drafting and refining technical documentation, Doxygen comments, diagrams, report templates, website content and website implementation.'],
+              ['07', 'Project Management & Collaboration', 'Structuring GitHub issues, milestones and work packages, preparing contributor onboarding and supporting technical communication and repository workflows.'],
+            ].map(([number, title, description]) => (
+              <article className="aiPolicyCard" key={number}>
+                <span className="aiPolicyEyebrow">{number}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
           <p>
-            Within SDF, AI is treated as a productivity and engineering support tool rather
-            than an autonomous developer. The goal is not to automate engineering judgment,
-            but to improve iteration speed, maintain architectural consistency, reduce
-            repetitive workload, and accelerate exploration of technical ideas.
+            These workflows include both conversational assistance and tool-assisted
+            changes to project files and repositories. Engineering changes are reviewed
+            and tested before acceptance; research-specific quality and disclosure
+            requirements are defined below.
           </p>
-
-          <p>
-            This is especially valuable in a research-oriented project environment where
-            architecture discussions, subsystem decomposition, documentation, and future
-            design exploration consume significant development time in addition to actual
-            implementation work.
-          </p>
-
-        </section>
-
-        <section className="aiSection">
-
-          <h2>Current Areas of AI Support</h2>
-
-          <p>
-            AI support is used across engineering workflows. Its outputs require review
-            appropriate to their technical and scientific significance:
-          </p>
-
-          <ul>
-            <li>Architecture brainstorming and subsystem decomposition</li>
-            <li>Frontend structure and UI workflow discussions</li>
-            <li>Documentation drafting and refinement</li>
-            <li>Doxygen documentation support</li>
-            <li>Diagram structure and visualization ideas</li>
-            <li>Release communication and project presentation</li>
-            <li>Issue refinement and milestone structuring</li>
-            <li>Naming discussions and terminology consistency</li>
-            <li>Open-source onboarding concepts</li>
-            <li>Website content and engineering communication</li>
-            <li>Refactoring planning and workflow analysis</li>
-            <li>Research-oriented brainstorming and future direction exploration</li>
-            <li>Drafting implementation code, test cases and documentation</li>
-            <li>Exploring numerical methods and preparing reproducible analysis scripts</li>
-          </ul>
-
-        </section>
-
-        <section className="aiSection">
-
-          <h2>Human Engineering Responsibility</h2>
-
-          <p>
-            AI-generated suggestions are treated as engineering support material
-            and are reviewed before integration into the project.
-          </p>
-
-          <p>
-            Architectural decisions, simulation behavior, propulsion models,
-            mathematical formulations, subsystem interactions, validation logic,
-            and implementation choices remain the responsibility of human contributors and reviewers.
-          </p>
-
-          <p>
-            This is especially important in a technically-oriented simulation framework
-            where correctness, maintainability, traceability, and subsystem consistency
-            are critical.
-          </p>
-
-        </section>
-
-        <section className="aiSection">
-
-          <h2>Examples of AI-Assisted Workflow</h2>
-
-          <p>
-            Typical workflows within the project often combine human engineering
-            direction with AI-assisted iteration support:
-          </p>
-
-          <ul>
-            <li>Initial engineering idea or architectural problem definition</li>
-            <li>Discussion of subsystem boundaries and responsibilities</li>
-            <li>Exploration of alternative implementation structures</li>
-            <li>Refinement of interfaces, DTOs, or dataflow concepts</li>
-            <li>Generation of supporting documentation and diagrams</li>
-            <li>Final engineering review, testing and approved integration into the codebase</li>
-          </ul>
-
-          <p>
-            This workflow allows repetitive engineering overhead to be reduced while
-            preserving technical ownership and implementation responsibility.
-          </p>
-
         </section>
 
         <section className="aiSection" id="research-policy">
@@ -223,7 +136,7 @@ export default function AIEngineering() {
           <ul>
             <li>Website hero images</li>
             <li>Presentation visuals</li>
-            <li>Recruiting graphics</li>
+            <li>Collaboration and outreach graphics</li>
             <li>Logo brainstorming and design exploration</li>
             <li>Concept visualization for communication purposes</li>
           </ul>
@@ -233,31 +146,6 @@ export default function AIEngineering() {
             presentation, and project identity rather than technical validation.
             Illustrative AI-generated imagery must not be presented as simulation output,
             measured data or scientific evidence.
-          </p>
-
-        </section>
-
-        <section className="aiSection">
-
-          <h2>Engineering and Research Philosophy</h2>
-
-          <p>
-            The integration of AI into SDF reflects the belief that future engineering
-            workflows will increasingly combine human expertise with AI-assisted tooling.
-          </p>
-
-          <p>
-            Rather than replacing engineering thinking, these tools can improve
-            accessibility, accelerate iteration, reduce repetitive workload,
-            strengthen documentation quality, and support collaborative exploration
-            of complex systems.
-          </p>
-
-          <p>
-            The long-term goal is to support open, reproducible computational aerospace
-            research. AI can accelerate the work, but scientific questions, transparent
-            methods, verified implementations and documented evidence determine the
-            conclusions. Human accountability remains essential.
           </p>
 
         </section>
