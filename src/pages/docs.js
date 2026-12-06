@@ -1,5 +1,6 @@
 import React from 'react';
 import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
 import '../css/mathematics.css';
 
 export default function Mathematics() {
@@ -16,15 +17,16 @@ export default function Mathematics() {
 
           <p>
             This section provides an overview of the mathematical models and
-            engineering formulations used throughout the
-            <strong> Spaceflight Dynamics Framework (SDF)</strong>.
+            engineering formulations used throughout the{' '}
+            <strong>Spaceflight Dynamics Framework (SDF)</strong>.
           </p>
 
           <p>
-            The framework is developed as a research-oriented simulation
-            environment focused on spacecraft dynamics, propulsion modeling,
-            guidance and control, telemetry generation, and future 6DOF
-            spacecraft state propagation.
+            Mathematical models provide the physical and numerical foundation for
+            scientific investigations in SDF. Explicit equations, reference frames,
+            units, assumptions and limitations make it possible to connect a research
+            question to the implemented six-degree-of-freedom simulation and interpret
+            its results within the applicable model scope.
           </p>
 
           <p>
@@ -114,16 +116,18 @@ export default function Mathematics() {
           </div>
 
           <p className="note">
-            Each subpage contains equations, model assumptions, diagrams,
-            verification results, and engineering rationale for the corresponding
-            simulation subsystem.
+            The subpages document equations, model assumptions, diagrams and engineering
+            rationale for the corresponding subsystems, with verification references
+            where available.
           </p>
 
           <p className="note">
-            The mathematical documentation is intended not only as reference
-            material for the current implementation, but also as part of the
-            long-term transition toward a reusable and extensible spacecraft
-            dynamics research framework.
+            Mathematical documentation, <Link to="/verification">verification evidence</Link>{' '}
+            and <Link to="/research/questions">scientific research questions</Link> serve
+            complementary purposes. Research reports should identify the models used,
+            justify their assumptions and distinguish mathematical expectations from
+            measured simulation findings. Planned model extensions are not assumed to
+            be available in the current implementation.
           </p>
 
         </section>

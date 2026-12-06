@@ -1,5 +1,6 @@
 import React from 'react';
 import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import '../css/simulation.css';
 
@@ -31,6 +32,14 @@ export default function Simulation() {
             single fixed scenario. Physical models, propulsion systems,
             numerical methods, control algorithms, and visualization are
             separated through modular interfaces.
+          </p>
+
+          <p>
+            In scientific investigations, the simulation serves as a computational experiment:
+            defined initial conditions, physical assumptions and numerical settings are used to
+            study spacecraft behavior and evaluate measurable quantities. The first planned
+            investigation, <Link to="/research/questions/sr01">SR01</Link>, examines numerical
+            energy conservation in lunar orbit propagation.
           </p>
         </section>
 
@@ -90,16 +99,34 @@ export default function Simulation() {
           <p>
             The model currently excludes higher-order effects such as structural
             flexibility, propellant slosh, dynamic center-of-mass migration,
-            and environmental disturbance torques.
+            and environmental disturbance torques. The current lunar gravity model is a
+            central-body model; higher-order lunar gravity and third-body perturbations
+            are outside the present orbital model scope.
           </p>
 
           <p>
-            The 6DoF simulation core is currently undergoing systematic physical
-            and numerical verification as the final validation step of the first
-            major SDF development milestone.
+            The 6DoF simulation core is undergoing systematic verification for SDF Light
+            release acceptance. Verification establishes agreement with specified models
+            and reference solutions; it does not by itself establish validity against
+            real spacecraft flight data.
           </p>
         </section>
 
+
+        <section className="simSection">
+          <h2>Simulation as a Research Tool</h2>
+          <p>
+            A reproducible investigation should record the software revision, initial
+            conditions, model assumptions, integration scheme, timestep, run duration,
+            output data and analysis procedure. The cockpit demonstration illustrates
+            capabilities but is not a substitute for controlled numerical experiments.
+          </p>
+          <div className="simButtonContainer">
+            <Link className="simButton secondary" to="/research/questions">Research Questions</Link>
+            <Link className="simButton secondary" to="/verification">Verification</Link>
+            <Link className="simButton secondary" to="/research/reports">Scientific Reports</Link>
+          </div>
+        </section>
 
         <section className="simSection">
           <h2>Technical Details</h2>

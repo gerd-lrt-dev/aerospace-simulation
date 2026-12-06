@@ -33,6 +33,13 @@ export default function RuntimeDataFlow() {
           and recorded simulation data move through the running application.
         </p>
 
+        <p>
+          For scientific investigations, this runtime view helps establish the provenance
+          of recorded quantities: which state is authoritative, when derived values are
+          computed, how commands affect propagation and how telemetry is exported.
+          Understanding these relationships supports reproducible analysis of simulation results.
+        </p>
+
         <div className="flowNote">
           <strong>Core rule:</strong> the configured initial state may be expressed in ENU or MCI,
           but after one-time initialization the authoritative translational runtime state is propagated in MCI.
@@ -49,6 +56,7 @@ export default function RuntimeDataFlow() {
           <a href="#recording">Recording & XML</a>
           <a href="#lifecycle">Lifecycle</a>
           <a href="#ownership">Ownership</a>
+          <a href="#reproducibility">Reproducibility</a>
         </nav>
 
         <section id="initialization" className="flowSection">
@@ -628,6 +636,29 @@ Stop → stop QTimer
               </p>
             </div>
           </div>
+        </section>
+
+        <section id="reproducibility" className="flowSection">
+          <h2>Research Data and Reproducibility</h2>
+          <p>
+            Recorded telemetry is an output of the simulation pipeline. For a reproducible
+            scientific investigation, exported data should be accompanied by sufficient
+            information to reconstruct and interpret the experiment, including:
+          </p>
+          <ul>
+            <li>Software revision, build configuration and relevant model versions.</li>
+            <li>Initial state, coordinate frames, units, spacecraft configuration and physical assumptions.</li>
+            <li>Integration scheme, timestep, run duration and applied control inputs or their generation method.</li>
+            <li>Output sampling, recorded quantities, termination conditions and analysis scripts.</li>
+          </ul>
+          <div className="flowNote">
+            The current telemetry recording and XML export provide a data source;
+            they are not a guarantee that every item of experimental provenance is
+            automatically recorded. Additional metadata and datasets must be preserved
+            as required by the investigation.
+          </div>
+          <p>See <Link to="/research/questions">Research Questions</Link>{' '}
+            and <Link to="/research/reports">Scientific Reports</Link> for investigation-specific methodology and data requirements.</p>
         </section>
 
         <section className="flowSourceLink">

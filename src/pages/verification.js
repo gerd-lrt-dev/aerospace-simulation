@@ -15,10 +15,29 @@ export default function VerificationOverview() {
           <div className="verificationEyebrow">Engineering evidence</div>
           <h1>Verification</h1>
           <p>
-            SDF verification connects the mathematical model to its software implementation
-            and demonstrates, through reproducible reference cases, that the implemented
-            simulation reproduces the expected analytical behavior.
+            SDF verification connects mathematical models to their software implementation.
+            Reproducible reference cases assess whether the simulation reproduces expected
+            behavior within declared tolerances for the tested configurations. This evidence
+            provides a technical foundation for scientific investigations.
           </p>
+        </section>
+
+        <section className="verificationSection">
+          <h2>Verification in Scientific Research</h2>
+          <p>
+            Scientific findings depend on the suitability of the physical model and the
+            accuracy of its numerical implementation. Verification cases establish evidence
+            for specific conditions; they do not guarantee accuracy for every scenario,
+            timestep or propagation duration. Research investigations must therefore justify
+            their own numerical settings and assess errors relevant to their questions.
+          </p>
+          <p>
+            The planned <Link to="/research/questions/sr01">SR01 investigation</Link> illustrates
+            this relationship: T24 is intended to establish a circular lunar orbit baseline,
+            while SR01 will analyze numerical conservation and accuracy to inform future
+            integration methods. No research results are inferred from the existing release tests.
+          </p>
+          <Link className="verificationTextLink" to="/research/reports">Scientific Report Library →</Link>
         </section>
 
         <section className="verificationSection">

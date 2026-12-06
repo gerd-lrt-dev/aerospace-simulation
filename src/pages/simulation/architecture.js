@@ -34,6 +34,15 @@ export default function Architecture() {
             detailed movement of data through those components are documented separately
             on the <Link to="/simulation/data-flow"><strong>SDF Runtime Data Flow</strong></Link> page.
           </p>
+          <p>
+            For research-driven development, these boundaries provide a foundation for
+            investigating alternative physical models, integration methods and control
+            approaches while keeping changes traceable to their affected subsystems.
+            The architecture described here represents the existing implementation;
+            future research capabilities require separate development and verification.
+          </p>
+          <p>Explore the <Link to="/research/questions">scientific research questions</Link>{' '}
+            and <Link to="/verification">verification evidence</Link> that inform this evolution.</p>
         </section>
 
         <section className="diagramSection">
@@ -615,9 +624,10 @@ export default function Architecture() {
               representation rather than creating independent simulation interfaces.
             </li>
             <li>
-              <strong>Research Orientation:</strong> Optimization and future communication
-              extensions can be attached without collapsing the existing subsystem
-              boundaries.
+              <strong>Research Orientation:</strong> Modular interfaces support the planned
+              investigation of alternative numerical methods, physical models and control
+              approaches. Extensions should be driven by scientific requirements and verified
+              within their intended scope; not every proposed model is already implemented.
             </li>
           </ul>
         </section>
