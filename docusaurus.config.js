@@ -121,6 +121,18 @@ const config = {
         },
 
         {
+          type: 'dropdown',
+          label: 'Research',
+          position: 'left',
+          items: [
+            { to: '/research', label: 'Research Overview' },
+            { to: '/research/questions', label: 'Research Questions' },
+            { to: '/research/reports', label: 'Scientific Reports' },
+            { to: '/research/discussions', label: 'Scientific Discussions' },
+          ],
+        },
+
+        {
           to: '/team',
           label: 'Team',
           position: 'left',
