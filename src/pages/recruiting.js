@@ -101,13 +101,12 @@ return ( <Layout
       <ul>
         <li><a href="https://github.com/gerd-lrt-dev/spaceflight-dynamics-framework/blob/main/docs/Windows_Installation_Instruction.md">Windows 11 — Installation Guide</a></li>
         <li><a href="https://github.com/gerd-lrt-dev/spaceflight-dynamics-framework/blob/main/docs/installation_guideline_ubuntu.md">Linux (Ubuntu) — Installation Guide</a></li>
-        <li>macOS — a dedicated installation guide is not currently available in the repository. Contact the project lead for setup assistance.</li>
+        <li>macOS — a dedicated installation guide is not currently available in the repository. Contact the SDF team for setup assistance.</li>
       </ul>
       <div className="recruitPath">
         <h3>Need help with your setup?</h3>
         <p>
-          Gerd Schendzielorz, founder and project lead, is happy to personally
-          assist contributors with the installation, dependency configuration,
+          We are happy to assist contributors with the installation, dependency configuration,
           build errors and initial project setup on Windows, Linux or macOS.
           If you encounter difficulties, please get in touch with your operating
           system and any relevant error messages.
