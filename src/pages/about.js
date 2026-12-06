@@ -29,8 +29,8 @@ const capabilityCards = [
 
 const audienceCards = [
   {
-    title: 'Students & Engineers',
-    text: 'Inspect how spacecraft dynamics, coordinate frames, propulsion, control, and software architecture work together.',
+    title: 'Researchers, Students & Engineers',
+    text: 'Formulate research questions, examine physical assumptions, study spacecraft motion and reproduce numerical experiments in an open environment.',
   },
   {
     title: 'GNC & Simulation Developers',
@@ -38,7 +38,7 @@ const audienceCards = [
   },
   {
     title: 'Open-Source Contributors',
-    text: 'Contribute to a real C++/Qt aerospace project with separated subsystems, explicit interfaces, tests, and public engineering documentation.',
+    text: 'Contribute software, mathematical analysis, research proposals, technical reviews, documentation or reproducibility work. Programming is not required for every contribution.',
   },
 ];
 
@@ -49,27 +49,28 @@ export default function About() {
   return (
     <Layout
       title="About | Spaceflight Dynamics Framework"
-      description="Discover SDF: an open-source C++/Qt framework for 6DoF spacecraft dynamics, guidance, control, telemetry, and simulation research.">
+      description="Discover SDF's scientific mission, research-driven roadmap, reproducible simulation methodology and open-source C++/Qt engineering foundation.">
       <main className="aboutPage">
         <section className="aboutHero">
           <div className="aboutHeroCopy">
-            <span className="aboutEyebrow">OPEN-SOURCE SPACEFLIGHT SIMULATION</span>
+            <span className="aboutEyebrow">OPEN-SOURCE · COMPUTATIONAL AEROSPACE RESEARCH</span>
 
-            <h1>Understand, control, and analyze spacecraft motion.</h1>
+            <h1>Engineering software for scientific discovery.</h1>
             <p className="aboutHeroLead">
-              <strong>Spaceflight Dynamics Framework (SDF)</strong> is a modular C++/Qt
-              simulation framework for spacecraft dynamics, propulsion, guidance,
-              control, and engineering telemetry.
+              <strong>Spaceflight Dynamics Framework (SDF)</strong> is an open-source, research-driven C++/Qt
+              simulation framework for the scientific investigation of spacecraft dynamics,
+              numerical methods, guidance and control systems.
             </p>
             <p className="aboutHeroText">
-              It turns the complete path from spacecraft configuration and control input
-              to physical motion and recorded telemetry into an inspectable,
-              modifiable engineering environment.
+              Our mission is to make computational aerospace research accessible,
+              transparent and reproducible. Scientific questions guide the evolution of
+              the framework, while explicit mathematical models and verified software
+              provide the foundation for meaningful investigations.
             </p>
 
             <div className="aboutHeroActions">
-              <Link className="button button--primary button--lg" to="/simulation">
-                Explore the Simulation
+              <Link className="button button--primary button--lg" to="/research">
+                Explore Scientific Research
               </Link>
               <a
                 className="button button--secondary button--lg"
@@ -104,14 +105,68 @@ export default function About() {
               Your browser does not support embedded video.
             </video>
             <p className="aboutVisualCaption">
-              Current application footage. The demo asset will be replaced as the UI evolves.
+              Lunar landing demonstration — the engineering origin of SDF and a practical application of its current simulation core.
             </p>
           </div>
         </section>
 
+        <section className="aboutSection aboutWhySection">
+          <div className="aboutSectionHeading">
+            <span className="aboutSectionKicker">PROJECT EVOLUTION</span>
+            <h2>From lunar landing to computational research.</h2>
+          </div>
+          <div className="aboutWhyGrid">
+            <article>
+              <span className="aboutWhyNumber">01</span>
+              <h3>Engineering origins</h3>
+              <p>SDF began as a lunar landing simulation, combining spacecraft motion,
+                propulsion, guidance and control with an interactive cockpit.</p>
+            </article>
+            <article>
+              <span className="aboutWhyNumber">02</span>
+              <h3>A reusable simulation foundation</h3>
+              <p>The project evolved into a modular six-degree-of-freedom framework with
+                explicit reference frames, physical models, numerical propagation and
+                systematic verification.</p>
+            </article>
+            <article>
+              <span className="aboutWhyNumber">03</span>
+              <h3>Research-driven development</h3>
+              <p>The next strategic step is to use this engineering foundation to formulate
+                and investigate scientific questions. Research needs will guide future
+                capabilities rather than expanding the framework for its own sake.</p>
+            </article>
+          </div>
+        </section>
+
         <section className="aboutSection aboutCenteredSection">
-          <span className="aboutSectionKicker">WHAT CAN I DO WITH SDF?</span>
-          <h2>A simulation framework built for engineering work</h2>
+          <span className="aboutSectionKicker">SCIENTIFIC METHODOLOGY</span>
+          <h2>From research question to reproducible evidence.</h2>
+          <p className="aboutSectionLead">
+            Scientific questions drive development. Mathematical models define the physical
+            foundation. Verification establishes confidence in the implementation.
+            Reproducible simulation provides the basis for scientific findings.
+          </p>
+          <div className="aboutCardGrid aboutCapabilityGrid">
+            {[
+              ['01 · QUESTION', 'Formulate & investigate', 'Define the research question, hypothesis, scope and measurable quantities before conducting experiments.', '/research/questions', 'Research questions'],
+              ['02 · MODEL', 'Model & implement', 'Document equations, assumptions and numerical methods. Derive engineering work from the needs of the investigation.', '/docs', 'Mathematics'],
+              ['03 · VERIFY', 'Establish confidence', 'Compare implementation behavior against analytical or independent reference cases. Distinguish verification from validation against physical observations.', '/verification', 'Verification'],
+              ['04 · REPORT', 'Evaluate & publish', 'Analyze measured results, document limitations and preserve configurations, software versions and data needed for reproduction.', '/research/reports', 'Scientific reports'],
+            ].map(([step, title, text, url, label]) => (
+              <article className="aboutCard aboutCapabilityCard" key={step}>
+                <span className="aboutCardKicker">{step}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+                <Link to={url}>{label} →</Link>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="aboutSection aboutCenteredSection">
+          <span className="aboutSectionKicker">ENGINEERING CAPABILITIES</span>
+          <h2>The technical foundation for scientific investigations</h2>
           <p className="aboutSectionLead">
             SDF is not a fixed lunar-landing demo. The lunar scenario is the current
             proving ground for a reusable spacecraft simulation architecture.
@@ -220,7 +275,7 @@ export default function About() {
         <section className="aboutSection aboutAudienceSection">
           <div className="aboutSectionHeading aboutCenteredHeading">
             <span className="aboutSectionKicker">WHO IS IT FOR?</span>
-            <h2>For people who want to look inside the simulation</h2>
+            <h2>For researchers, engineers and open-source contributors</h2>
           </div>
 
           <div className="aboutCardGrid aboutAudienceGrid">
@@ -263,10 +318,61 @@ export default function About() {
           </dl>
         </section>
 
+        <section className="aboutSection aboutCenteredSection">
+          <span className="aboutSectionKicker">RESEARCH ROADMAP</span>
+          <h2>Qualify the foundation. Expand through research.</h2>
+          <p className="aboutSectionLead">The following stages describe the intended strategic direction, not a claim that planned capabilities or releases are already available.</p>
+          <div className="aboutCardGrid aboutAudienceGrid">
+            <article className="aboutCard aboutCapabilityCard">
+              <span className="aboutCardKicker">v0.1 · CURRENT</span>
+              <h3>SDF Light</h3>
+              <p>Qualify the existing 6DoF simulation core through systematic verification and release acceptance. Prepare the first scientific investigation as a bridge to future development.</p>
+            </article>
+            <article className="aboutCard aboutCapabilityCard">
+              <span className="aboutCardKicker">v0.2 · PLANNED</span>
+              <h3>Extend the foundation</h3>
+              <p>Use SR01 and its numerical baseline to inform advanced integration methods. Expand the research scope toward Earth–Moon–spacecraft multi-body dynamics, subject to engineering and verification work.</p>
+            </article>
+            <article className="aboutCard aboutCapabilityCard">
+              <span className="aboutCardKicker">v1.0 · STRATEGIC TARGET</span>
+              <h3>Research-driven development</h3>
+              <p>Establish scientific investigations as the principal driver of new framework capabilities, with traceable engineering tasks and reproducible scientific reports.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="aboutSection aboutWhySection">
+          <div className="aboutSectionHeading">
+            <span className="aboutSectionKicker">OPEN SCIENCE</span>
+            <h2>Transparent methods. Reproducible findings. Open collaboration.</h2>
+          </div>
+          <div className="aboutWhyGrid">
+            <article>
+              <span className="aboutWhyNumber">01</span>
+              <h3>Traceability</h3>
+              <p>Research questions, model assumptions, implementation decisions and verification evidence should be linked and publicly inspectable.</p>
+            </article>
+            <article>
+              <span className="aboutWhyNumber">02</span>
+              <h3>Reproducibility and scientific integrity</h3>
+              <p>Reports should identify their software version, methods, configurations, datasets and limitations. Hypotheses must remain distinct from measured findings, and internal review must not be presented as external peer review.</p>
+            </article>
+            <article>
+              <span className="aboutWhyNumber">03</span>
+              <h3>Collaboration beyond code</h3>
+              <p>Scientific proposals, model reviews and reproduction of results are welcome alongside software contributions. <Link to="/recruiting">Explore collaboration opportunities →</Link></p>
+            </article>
+          </div>
+        </section>
+
         <section className="aboutExploreSection">
-          <h2>Go deeper</h2>
-          <p>Use the technical pages when you want implementation detail.</p>
+          <h2>Explore the research and its engineering foundation.</h2>
+          <p>Follow a scientific question or examine the models and implementation behind it.</p>
           <div className="aboutExploreLinks">
+            <Link to="/research">Research</Link>
+            <Link to="/research/reports">Scientific Reports</Link>
+            <Link to="/verification">Verification</Link>
+            <Link to="/simulation">Simulation</Link>
             <Link to="/simulation/architecture">Architecture</Link>
             <Link to="/simulation/data-flow">Runtime Data Flow</Link>
             <Link to="/docs">Mathematics</Link>
