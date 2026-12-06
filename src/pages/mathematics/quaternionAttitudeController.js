@@ -453,7 +453,7 @@ export default function QuaternionAttitudeController() {
               alt="Quaternion attitude error during Stabilize mode"
             />
             <figcaption>
-              <strong>Figure 1 — Stabilize attitude error.</strong>
+              <strong>Figure 1 — Stabilize attitude error.</strong>{' '}
               The reference attitude is captured when Stabilize is activated at
               approximately 14.5 s. The initial angular momentum causes a
               substantial transient attitude excursion before the quaternion
@@ -470,7 +470,7 @@ export default function QuaternionAttitudeController() {
               alt="Angular-rate envelope during Stabilize mode"
             />
             <figcaption>
-              <strong>Figure 2 — Stabilize angular-rate envelope.</strong>
+              <strong>Figure 2 — Stabilize angular-rate envelope.</strong>{' '}
               The maximum absolute body-axis angular velocity is reduced from the
               initial rotational state toward the hysteresis hold region. The
               inner and outer angular-rate thresholds illustrate the separation
@@ -485,7 +485,7 @@ export default function QuaternionAttitudeController() {
               alt="Body angular velocity response during Kill Rotation mode"
             />
             <figcaption>
-              <strong>Figure 3 — Kill Rotation response.</strong>
+              <strong>Figure 3 — Kill Rotation response.</strong>{' '}
               The three body-axis angular velocities are damped toward zero. The
               final residual rates remain within the ±0.005 rad/s deadband used
               by the current Kill Rotation formulation.

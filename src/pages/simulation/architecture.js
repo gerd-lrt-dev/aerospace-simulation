@@ -397,7 +397,7 @@ export default function Architecture() {
             </li>
             <li>
               <strong>AttitudeController:</strong> Concrete implementation of
-              <code>IAttitudeControl</code>. It provides <strong>Kill Rotation</strong>
+              <code>IAttitudeControl</code>. It provides <strong>Kill Rotation</strong>{' '}
               for angular-rate damping and <strong>Stabilize</strong> for quaternion
               attitude hold. Stabilize captures the current orientation as its reference
               attitude and applies a hysteresis band around the settled state to reduce
@@ -595,7 +595,7 @@ export default function Architecture() {
               sensing, and export are represented by distinct components.
             </li>
             <li>
-              <strong>Explicit Boundaries:</strong> DTOs and <code>TelemetryMapper</code>
+              <strong>Explicit Boundaries:</strong> DTOs and <code>TelemetryMapper</code>{' '}
               isolate frontend/application code from backend domain structures.
             </li>
             <li>

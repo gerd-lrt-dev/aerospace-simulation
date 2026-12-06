@@ -196,7 +196,7 @@ return ( <Layout
       </p>
 
       <p>
-        For example, an issue named <strong>D23 - Basic RCS Model</strong>
+        For example, an issue named <strong>D23 - Basic RCS Model</strong>{' '}
         identifies the task as a developer-oriented implementation issue.
         The same identifier is then reused in branches and commit messages.
       </p>

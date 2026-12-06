@@ -4,7 +4,7 @@ import { themes as prismThemes } from 'prism-react-renderer';
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Spaceflight Dynamics Framework',
-  tagline: 'Open-source spacecraft dynamics simulation and control systems',
+  tagline: 'Open-source spacecraft dynamics, numerical simulation and scientific research',
   // Primary PNG favicon with conventional ICO and Apple touch alternatives.
   favicon: 'favicon.png',
 
@@ -151,7 +151,7 @@ const config = {
         },
 
         {
-          href: 'https://github.com/gerd-lrt-dev/moonlander',
+          href: 'https://github.com/gerd-lrt-dev/spaceflight-dynamics-framework',
           label: 'GitHub',
           position: 'right',
         },

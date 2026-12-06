@@ -337,7 +337,7 @@ spacecraft::updateFrames(time)`}</FlowBlock>
 
           <p>
             SDF separates stable mission references from state-dependent frame representations.
-            <code>MissionContext</code> contains mission-level references; <code>SimulationFrameContext</code>
+            <code>MissionContext</code> contains mission-level references; <code>SimulationFrameContext</code>{' '}
             contains frame representations derived from the current spacecraft state.
           </p>
 
@@ -631,7 +631,7 @@ Stop → stop QTimer
             <div className="flowCard">
               <h3>Recorded telemetry</h3>
               <p>
-                <strong>SimulationWorker</strong> owns the telemetry history. <strong>TelemetryXmlExporter</strong>
+                <strong>SimulationWorker</strong> owns the telemetry history. <strong>TelemetryXmlExporter</strong>{' '}
                 serializes that history without owning simulation state.
               </p>
             </div>
