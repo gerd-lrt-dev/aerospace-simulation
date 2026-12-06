@@ -4,11 +4,11 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './index.module.css';
 
-const capabilities = [
-  ['01', '6DoF Dynamics', 'Rigid-body translation, rotation and numerical propagation.'],
-  ['02', 'Propulsion & Control', 'Modular engine models, reaction control and guidance algorithms.'],
-  ['03', 'Verification Driven', 'Analytical reference cases, automated tests and release qualification.'],
-  ['04', 'Open Research Platform', 'An extensible foundation for aerospace research and experimentation.'],
+const pillars = [
+  ['01', 'Scientific Research', 'Research questions, hypotheses and computational investigations.'],
+  ['02', 'Mathematical Modelling', 'Transparent physical models, assumptions and equations of motion.'],
+  ['03', 'Verification', 'Analytical reference cases, automated tests and numerical evidence.'],
+  ['04', 'Reproducibility', 'Documented methods, scientific reports and research datasets.'],
 ];
 
 export default function Home() {
@@ -16,8 +16,8 @@ export default function Home() {
 
   return (
     <Layout
-      title="Spaceflight Dynamics Framework – Spacecraft Simulation Platform"
-      description="Open-source C++ framework for spacecraft dynamics, propulsion, guidance, control and aerospace simulation.">
+      title="Spaceflight Dynamics Framework – Computational Aerospace Research"
+      description="Open-source, research-driven C++ simulation framework for spacecraft dynamics, numerical methods, guidance and control.">
       <main className={styles.home}>
         <section className={styles.hero} aria-label="Spaceflight Dynamics Framework introduction">
           <div className={styles.backdrop} aria-hidden="true" />
@@ -28,18 +28,18 @@ export default function Home() {
           </div>
           <div className={styles.inner}>
             <div className={styles.intro}>
-              <p className={styles.eyebrow}>OPEN SOURCE · AEROSPACE SIMULATION</p>
+              <p className={styles.eyebrow}>OPEN SOURCE · COMPUTATIONAL AEROSPACE RESEARCH</p>
               <h1 className={styles.logoTitle}>
                 <img src={heroLogo} alt="Spaceflight Dynamics Framework" className={styles.logo} />
               </h1>
-              <p className={styles.headline}>Build, verify and extend spacecraft simulation software.</p>
+              <p className={styles.headline}>From scientific questions to reproducible simulation results.</p>
               <p className={styles.description}>
-                An open-source C++ framework for 6DoF spacecraft dynamics,
-                propulsion, guidance and control, numerical simulation and telemetry.
+                An open-source C++ simulation framework for the scientific investigation
+                of spacecraft dynamics, numerical methods, guidance and control.
               </p>
               <div className={styles.actions}>
-                <Link className={styles.primary} to="/about">Explore Project Details <span aria-hidden="true">→</span></Link>
-                <Link className={styles.secondary} to="/simulation/architecture/">View Architecture</Link>
+                <Link className={styles.primary} to="/research">Explore Research <span aria-hidden="true">→</span></Link>
+                <Link className={styles.secondary} to="/about">Explore the Framework</Link>
               </div>
             </div>
             <aside className={styles.status} aria-label="Current project status">
@@ -55,10 +55,10 @@ export default function Home() {
           <span className={styles.credit}>AI-generated background image</span>
         </section>
         <section className={styles.capabilities} aria-labelledby="capabilities-title">
-          <p className={styles.sectionLabel}>ENGINEERING FOUNDATION</p>
-          <h2 id="capabilities-title">Built for simulation. Designed to evolve.</h2>
+          <p className={styles.sectionLabel}>RESEARCH & ENGINEERING FOUNDATION</p>
+          <h2 id="capabilities-title">Scientific questions drive development.</h2>
           <div className={styles.cards}>
-            {capabilities.map(([number, title, description]) => (
+            {pillars.map(([number, title, description]) => (
               <article className={styles.card} key={number}>
                 <span className={styles.number}>{number}</span>
                 <h3>{title}</h3>
