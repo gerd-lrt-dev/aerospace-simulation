@@ -140,7 +140,7 @@ const config = {
 
         {
           to: '/recruiting',
-          label: 'Recruiting',
+          label: 'Collaborate',
           position: 'left',
         },
 

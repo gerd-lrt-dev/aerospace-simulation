@@ -139,7 +139,7 @@ export default function Team() {
           </p>
 
           <Link className="recruitButton" to="/recruiting">
-            View Recruiting
+            Explore Collaboration
           </Link>
 
         </section>

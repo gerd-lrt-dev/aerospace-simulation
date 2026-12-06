@@ -1,41 +1,40 @@
 import React from 'react';
 
 import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
 
 import '../css/recruiting.css';
 
 export default function Recruiting() {
 return ( <Layout
-   title="Recruiting & Collaboration | Spaceflight Dynamics Framework"
-   description="Open-source collaboration, contribution workflow, GitHub Issues, and community participation within the Spaceflight Dynamics Framework">
+   title="Collaborate | Spaceflight Dynamics Framework"
+   description="Contribute scientific research, numerical experiments, mathematical models and open-source engineering to the Spaceflight Dynamics Framework">
 
   <main className="recruitingContainer">
 
-    <h1>Recruiting & Collaboration</h1>
+    <div className="recruitEyebrow">OPEN SCIENCE · OPEN-SOURCE ENGINEERING</div>
+    <h1>Collaborate</h1>
 
     <section className="recruitIntro">
 
       <div className="recruitIntroText">
 
         <p>
-          <strong>Spaceflight Dynamics Framework (SDF)</strong> started as a
-          small personal experiment in physics-based simulation, software
-          architecture, and control-system development. Over time, the scope
-          of the project has grown steadily — both in technical depth and
-          conceptual ambition.
+          <strong>Spaceflight Dynamics Framework (SDF)</strong> brings scientific
+          curiosity and open-source engineering together. Our goal is to
+          investigate spacecraft dynamics through transparent mathematical
+          models, verified software and reproducible numerical experiments.
         </p>
 
         <p>
-          What originally began as a lunar landing simulation is now evolving
-          into a broader open-source framework for spacecraft dynamics,
-          propulsion modeling, guidance and control, telemetry-driven analysis,
-          and aerospace simulation research.
+          We welcome researchers, students, engineers and software developers
+          who want to formulate questions, challenge assumptions, reproduce
+          findings or extend the simulation capabilities needed for research.
         </p>
 
         <p>
-          All development is fully <strong>open source</strong>, allowing
-          contributors to explore, understand, modify, discuss, validate, and
-          extend the project collaboratively.
+          Scientific and engineering contributions are equally valuable.
+          You do not need to be a C++ developer to contribute to SDF.
         </p>
 
       </div>
@@ -57,79 +56,54 @@ return ( <Layout
 
     <section className="recruitSection">
 
-      <h2>Project Philosophy</h2>
-
-      <p>
-        SDF does not follow a rigid commercial roadmap or a fixed production
-        objective. Instead, the framework is intentionally developed as an
-        <strong> open and evolving engineering environment</strong> where
-        contributors can actively influence technical direction,
-        implementation strategy, validation, and future research capabilities.
-      </p>
-
-      <p>
-        The project emphasizes curiosity, experimentation, architectural
-        transparency, scientific consistency, and learning through practical
-        engineering work. Contributors are encouraged to ask questions,
-        challenge assumptions, propose ideas, discuss concepts, and participate
-        in architectural evolution.
-      </p>
-
-      <p>
-        Contribution is intentionally understood in a broad sense.
-        Participating does <strong>not</strong> necessarily mean writing large
-        amounts of production code. Valuable contributions can also include:
-      </p>
-
-      <ul>
-        <li>Discussing architecture decisions</li>
-        <li>Proposing simulation ideas or mission concepts</li>
-        <li>Reviewing mathematical and physical models</li>
-        <li>Validating simulation behavior</li>
-        <li>Reviewing telemetry or UI concepts</li>
-        <li>Suggesting numerical or mathematical improvements</li>
-        <li>Providing aerospace engineering feedback</li>
-        <li>Creating diagrams or technical documentation</li>
-        <li>Experimenting with isolated features</li>
-        <li>Exploring future research directions</li>
-      </ul>
-
-      <p>
-        The framework is intentionally structured around modular subsystem
-        boundaries so contributors can engage with isolated areas of interest
-        without needing to understand the entire codebase immediately.
-      </p>
-
+      <h2>Two Ways to Contribute</h2>
+      <p>Choose the area that matches your interests and expertise. Both paths support the same research-driven development process.</p>
+      <div className="recruitPaths">
+        <article className="recruitPath">
+          <span className="recruitEyebrow">01 · Scientific contributions</span>
+          <h3>Investigate and question</h3>
+          <ul>
+            <li>Formulate research questions and hypotheses</li>
+            <li>Review mathematical and physical models</li>
+            <li>Conduct literature research and numerical experiments</li>
+            <li>Analyze simulation data and numerical errors</li>
+            <li>Draft and review scientific reports</li>
+            <li>Reproduce results and document limitations</li>
+          </ul>
+          <p>Programming is not a prerequisite for every scientific contribution.</p>
+          <Link className="contactButton" to="/research/questions">Explore Research Questions</Link>
+        </article>
+        <article className="recruitPath">
+          <span className="recruitEyebrow">02 · Engineering contributions</span>
+          <h3>Build and verify</h3>
+          <ul>
+            <li>C++ simulation backend and modular architecture</li>
+            <li>Spacecraft dynamics, propulsion and GNC</li>
+            <li>Numerical integration and optimization</li>
+            <li>Automated verification and reference cases</li>
+            <li>Qt frontend, telemetry and research-data workflows</li>
+            <li>ROS2 interfaces, documentation and tooling</li>
+          </ul>
+          <p>Small, isolated tasks and technical reviews are welcome alongside larger implementations.</p>
+          <a className="contactButton" href="https://github.com/gerd-lrt-dev/spaceflight-dynamics-framework/issues">Explore GitHub Issues</a>
+        </article>
+      </div>
     </section>
 
     <section className="recruitSection">
-
-      <h2>Collaboration & Contribution</h2>
-
-      <p>
-        Contributions are not limited to predefined tasks. Participants are
-        encouraged to bring their own ideas, technical questions, engineering
-        experience, and research perspectives into the project.
-      </p>
-
-      <p>
-        Areas of collaboration currently include:
-      </p>
-
-      <ul>
-        <li>6DoF spacecraft dynamics and physical modeling</li>
-        <li>Guidance, navigation, and control</li>
-        <li>RCS and propulsion modeling</li>
-        <li>Attitude-control systems</li>
-        <li>Simulation backend architecture</li>
-        <li>Frontend UI and telemetry visualization</li>
-        <li>ROS2 and interface abstraction</li>
-        <li>Optimization and numerical integration</li>
-        <li>Telemetry and research-data workflows</li>
-        <li>Documentation and engineering diagrams</li>
-        <li>Simulation verification and validation</li>
-      </ul>
-
+      <h2>Scientific Contribution Workflow</h2>
+      <p>Scientific questions guide the evolution of SDF. A proposed investigation should identify a clear objective, relevant physical assumptions, a methodology and measurable outcomes.</p>
+      <ol>
+        <li>Explore existing research questions or formulate a new proposal.</li>
+        <li>Discuss the hypothesis, scope, references and proposed methodology with the project team.</li>
+        <li>Agree on a scientific research issue (SR) and identify any required engineering or verification tasks.</li>
+        <li>Conduct the investigation and preserve configurations, software versions, raw data and analysis methods.</li>
+        <li>Document results, uncertainties and limitations in a scientific report and submit it for technical review.</li>
+        <li>Publish the reviewed report and available reproducibility material.</li>
+      </ol>
+      <p>Contributors without a development background can start by contacting the team or commenting on the relevant research issue. The dedicated <Link to="/research/discussions">scientific discussion area</Link> is planned and is not yet an active forum.</p>
+      <p>Authorship and contributor credit should reflect actual contributions and be agreed with the participating authors. Internal technical review is not external scientific peer review.</p>
+      <Link to="/research/reports">Explore the Scientific Report Library →</Link>
     </section>
 
     <section className="recruitSection">
@@ -138,9 +112,9 @@ return ( <Layout
 
       <p>
         SDF follows an <strong>issue-based development process</strong>.
-        Every implementation, validation task, bugfix, architectural change,
-        or major documentation activity should be associated with a GitHub
-        Issue before development begins.
+        Scientific investigations and their derived implementation, verification,
+        bugfix, architecture and major documentation tasks should be associated
+        with GitHub Issues before work begins.
       </p>
 
       <p>
@@ -192,7 +166,7 @@ return ( <Layout
       <p>
         SDF uses a lightweight issue-key convention to make the purpose of
         development tasks immediately visible. An issue identifier consists
-        of a category letter followed by a sequential number.
+        of a category prefix followed by a sequential number.
       </p>
 
       <p>
@@ -202,6 +176,12 @@ return ( <Layout
       </p>
 
       <ul>
+        <li>
+          <strong>SR — Scientific Research:</strong> Research questions, hypotheses,
+          computational investigations and scientific reports. Related engineering
+          and verification tasks retain their own identifiers.
+        </li>
+
         <li>
           <strong>D — Developer Task:</strong> Implementation work, code
           changes, or smaller technical features
@@ -270,7 +250,7 @@ return ( <Layout
 
     <section className="recruitSection">
 
-      <h2>Contribution Workflow</h2>
+      <h2>Engineering Contribution Workflow</h2>
 
       <p>
         The typical contribution workflow is intentionally lightweight:
@@ -287,7 +267,7 @@ return ( <Layout
       </ol>
 
       <p>
-        Practical collaboration therefore assumes basic familiarity with
+        Engineering implementation generally assumes basic familiarity with
         Git and GitHub workflows. Contributors do not need to be experts,
         and support with repository setup, architecture orientation, or the
         contribution process is welcome.
@@ -314,32 +294,25 @@ return ( <Layout
     <section className="recruitSection">
 
       <h2>Current Development Direction</h2>
-
       <p>
-        SDF is currently in active pre-release development around its first
-        major technical milestone:
-        <strong> M1 - 6DoF Core Simulation</strong>.
+        SDF is preparing M02 / v0.1 (SDF Light), with the 6DoF core completed
+        and release verification and acceptance in progress. The planned first
+        investigation, <Link to="/research/questions/sr01">SR01 — Numerical Energy Conservation in Lunar Orbit Propagation</Link>,
+        connects the existing Euler-based baseline to future numerical integration work.
       </p>
-
       <p>
-        The complete translational and rotational rigid-body dynamics pipeline
-        has been implemented. Current work focuses on systematic physical and
-        numerical verification, cockpit integration of the rotational state,
-        and extension of the RCS architecture toward dedicated attitude
-        control.
+        Release v0.2 is intended to extend the technical foundation, including
+        numerical methods and planned Earth–Moon–spacecraft multi-body dynamics.
+        From v1.0, scientific questions are intended to become the principal
+        driver of new framework capabilities.
       </p>
-
-      <p>
-        Further development will expand telemetry analysis, numerical methods,
-        control capabilities, environmental models, and external interfaces
-        while preserving the modular architecture of the simulation core.
-      </p>
+      <p>See <Link to="/research">Research</Link> and <Link to="/verification">Verification</Link> for the current investigation and engineering evidence.</p>
 
     </section>
 
     <section className="recruitSection">
 
-      <h2>Engineering Standards</h2>
+      <h2>Scientific and Engineering Standards</h2>
 
       <p>
         Contributions should preserve the core design principles of the
@@ -350,6 +323,10 @@ return ( <Layout
 
       <ul>
         <li>Physical quantities should use SI units.</li>
+        <li>Distinguish hypotheses, analytical expectations and measured simulation results.</li>
+        <li>Document references, configurations, software versions, data and analysis methods.</li>
+        <li>Report limitations and negative findings; never fabricate data or citations.</li>
+        <li>Distinguish implementation verification from validation against physical observations.</li>
         <li>Public APIs and important functions should include Doxygen documentation.</li>
         <li>Mathematical models should document equations, variables, assumptions, and limitations.</li>
         <li>Frontend components should not depend directly on backend implementation details.</li>
@@ -409,8 +386,8 @@ return ( <Layout
 
       <p>
         Interested in contributing, discussing an idea, reviewing a model,
-        or simply following the project? Explore the open issues, join a
-        technical discussion, or get in touch directly.
+        or simply following the project? Explore research questions and open issues,
+        or get in touch directly. The dedicated scientific forum will follow in a later phase.
       </p>
 
       <a
@@ -421,6 +398,10 @@ return ( <Layout
       >
         View Open Issues
       </a>
+
+      <Link to="/research/questions" className="contactButton">
+        View Research Questions
+      </Link>
 
       <a
         href="mailto:info@aerospace-simulation.dev"
