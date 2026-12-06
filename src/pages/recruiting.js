@@ -91,6 +91,33 @@ return ( <Layout
     </section>
 
     <section className="recruitSection">
+      <h2>Installation and Getting Started</h2>
+      <p>
+        Setting up SDF from source can be challenging, especially if you are
+        unfamiliar with C++ development environments, Qt, CMake or platform-specific
+        dependencies. The installation process is not yet a simple one-click setup.
+        Please do not let this discourage you from contributing.
+      </p>
+      <ul>
+        <li><a href="https://github.com/gerd-lrt-dev/spaceflight-dynamics-framework/blob/main/docs/Windows_Installation_Instruction.md">Windows 11 — Installation Guide</a></li>
+        <li><a href="https://github.com/gerd-lrt-dev/spaceflight-dynamics-framework/blob/main/docs/installation_guideline_ubuntu.md">Linux (Ubuntu) — Installation Guide</a></li>
+        <li>macOS — a dedicated installation guide is not currently available in the repository. Contact the project lead for setup assistance.</li>
+      </ul>
+      <div className="recruitPath">
+        <h3>Need help with your setup?</h3>
+        <p>
+          Gerd Schendzielorz, founder and project lead, is happy to personally
+          assist contributors with the installation, dependency configuration,
+          build errors and initial project setup on Windows, Linux or macOS.
+          If you encounter difficulties, please get in touch with your operating
+          system and any relevant error messages.
+        </p>
+        <p>You do not need a local installation to propose research questions, review models or contribute to scientific discussions.</p>
+        <a className="contactButton" href="mailto:info@aerospace-simulation.dev?subject=SDF%20installation%20support">Request Installation Support</a>
+      </div>
+    </section>
+
+    <section className="recruitSection">
       <h2>Scientific Contribution Workflow</h2>
       <p>Scientific questions guide the evolution of SDF. A proposed investigation should identify a clear objective, relevant physical assumptions, a methodology and measurable outcomes.</p>
       <ol>
