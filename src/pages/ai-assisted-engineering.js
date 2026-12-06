@@ -61,6 +61,46 @@ export default function AIEngineering() {
           </p>
         </section>
 
+        <section className="aiSection" id="ai-toolchain">
+          <h2>AI Toolchain &amp; Repository Integration</h2>
+          <p>
+            OpenAI ChatGPT is currently the primary LLM-based engineering tool used
+            within SDF. The current workflow uses a ChatGPT Plus subscription, with
+            GPT-6.2 and models from the GPT-5 and GPT-6 families used over the course
+            of project development. Model selection can vary with the complexity
+            and nature of the task.
+          </p>
+          <div className="aiPolicyGrid">
+            <article className="aiPolicyCard">
+              <span className="aiPolicyEyebrow">01 · LLM environment</span>
+              <h3>ChatGPT</h3>
+              <p>Interactive engineering collaboration, code and documentation review,
+                mathematical discussions, numerical analysis and research preparation.</p>
+            </article>
+            <article className="aiPolicyCard">
+              <span className="aiPolicyEyebrow">02 · Connected engineering workflow</span>
+              <h3>GitHub Integration</h3>
+              <p>ChatGPT is connected to the project repositories through an authorized
+                GitHub integration. This enables direct inspection of source code and
+                documentation, issue management, branch creation and committed changes
+                within the granted permissions.</p>
+            </article>
+          </div>
+          <p>The connected repositories include:</p>
+          <ul>
+            <li><a href="https://github.com/gerd-lrt-dev/spaceflight-dynamics-framework">Spaceflight Dynamics Framework</a> — simulation software, mathematical implementation, verification and research documentation.</li>
+            <li><a href="https://github.com/gerd-lrt-dev/aerospace-simulation">Aerospace Simulation Website</a> — project presentation, technical documentation and scientific research pages.</li>
+          </ul>
+          <p>
+            This integration enables context-aware work on the actual project rather
+            than relying exclusively on manually copied code snippets. Changes are
+            traceable through Git history and subject to the project's review and
+            acceptance workflow. The integration does not imply unrestricted access
+            to local systems or autonomous deployment.
+          </p>
+          <p className="aiPolicyNote">The toolchain description reflects current project practice as of December 2026. Individual scientific reports identify material AI assistance and the models used where known.</p>
+        </section>
+
         <section className="aiSection" id="research-policy">
           <div className="aiPolicyEyebrow">Scientific integrity · SDF policy</div>
           <h2>AI Research Policy</h2>
