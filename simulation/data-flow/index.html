@@ -6,9 +6,9 @@
 <title data-rh="true">Runtime Data Flow | Spaceflight Dynamics Framework | Spaceflight Dynamics Framework</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://www.aerospace-simulation.dev/img/social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://www.aerospace-simulation.dev/img/social-card.jpg"><meta data-rh="true" property="og:url" content="https://www.aerospace-simulation.dev/simulation/data-flow"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docusaurus_tag" content="default"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docsearch:docusaurus_tag" content="default"><meta data-rh="true" property="og:title" content="Runtime Data Flow | Spaceflight Dynamics Framework | Spaceflight Dynamics Framework"><meta data-rh="true" name="description" content="Runtime data paths, state ownership, frame resolution, command timing, telemetry recording, and XML export in the Spaceflight Dynamics Framework"><meta data-rh="true" property="og:description" content="Runtime data paths, state ownership, frame resolution, command timing, telemetry recording, and XML export in the Spaceflight Dynamics Framework"><link data-rh="true" rel="icon" href="/favicon.png"><link data-rh="true" rel="canonical" href="https://www.aerospace-simulation.dev/simulation/data-flow"><link data-rh="true" rel="alternate" href="https://www.aerospace-simulation.dev/simulation/data-flow" hreflang="en"><link data-rh="true" rel="alternate" href="https://www.aerospace-simulation.dev/simulation/data-flow" hreflang="x-default"><link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/css/hero.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-vZTG9CkD7F8F4s1Ttq2dXZkZ3YB+6+Jk6bXIpwM1KgiEkfK1pSvi8aF6F0B" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.d1f61779.css">
-<script src="/assets/js/runtime~main.27b14168.js" defer="defer"></script>
-<script src="/assets/js/main.b8eab426.js" defer="defer"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" integrity="sha384-vZTG9CkD7F8F4s1Ttq2dXZkZ3YB+6+Jk6bXIpwM1KgiEkfK1pSvi8aF6F0B" crossorigin="anonymous"><link rel="stylesheet" href="/assets/css/styles.6548006b.css">
+<script src="/assets/js/runtime~main.a4e97cde.js" defer="defer"></script>
+<script src="/assets/js/main.585574e5.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -123,10 +123,19 @@ TelemetryMapper → TelemetryDTO
         ↓
 append telemetry history
         ↓
-emit stateUpdated(...)</code></pre></section><section id="forces" class="flowSection"><h2>3. Propulsion Force Generation to Physics</h2><p>Main-engine and RCS models generate forces and torques in the spacecraft body frame. The Thrust orchestrator aggregates those outputs before the translational force vector is transformed into MCI.</p><pre class="flowBlock"><code>Main Engine + RCS
+emit stateUpdated(...)</code></pre></section><section id="forces" class="flowSection"><h2>3. Propulsion Force Generation to Physics</h2><p>Main-engine and RCS models generate forces and torques in the spacecraft body frame. The Thrust orchestrator aggregates those outputs before the translational force vector is transformed into MCI.</p><pre class="flowBlock"><code>Thrust::updatePropulsion(dt), per registered model
         ↓
-Thrust Orchestrator
-(SBF forces + torques)
+Advance nominal actuator state
+        ↓
+Requested flow × dt + assigned tank mass
+        ↓
+Compute propellant availability factor
+        ↓
+Update delivered thrust and torque
+        ↓
+Consume actual propellant from assigned tank
+        ↓
+Aggregate SBF forces + torques
         ↓
 Current spacecraft attitude
         ↓
@@ -138,7 +147,7 @@ BasicMoonGravityModel
         ↓
 Gravity + thrust / mass
         ↓
-Total MCI acceleration</code></pre><div class="flowNote">The SBF thrust vector is transformed using the <strong>current spacecraft attitude</strong>, not a static initialization orientation. Controller output remains an actuation request; propulsion owns command-to-force conversion and physics owns state-derivative evaluation.</div></section><section id="propagation" class="flowSection"><h2>4. Physics Calculation to State Propagation</h2><p><code>spacecraft::updateMovementData()</code> coordinates dynamics and integration. The physics and integrator layers compute updated quantities, while <code>spacecraft</code> commits them to the authoritative state.</p><pre class="flowBlock"><code>Authoritative StateVector
+Total MCI acceleration</code></pre><div class="flowNote">The SBF thrust vector is transformed using the <strong>current spacecraft attitude</strong>, not a static initialization orientation. Controller output remains an actuation request; propulsion owns command-to-force conversion and physics owns state-derivative evaluation. Models sharing a tank receive propellant sequentially in registration order. A tank with insufficient fuel scales the delivered step force, not the internal actuator state.</div></section><section id="propagation" class="flowSection"><h2>4. Physics Calculation to State Propagation</h2><p><code>spacecraft::updateMovementData()</code> coordinates dynamics and integration. The physics and integrator layers compute updated quantities, while <code>spacecraft</code> commits them to the authoritative state.</p><pre class="flowBlock"><code>Authoritative StateVector
         ↓
 spacecraft::updateMovementData()
         ↓
@@ -160,9 +169,13 @@ EulerIntegrator
         ↓
 SBF angular velocity + IB attitude
         ↓
-StateVector commit
+StateVector kinematics commit
         ↓
-spacecraft::updateFrames(time)</code></pre><p>Derived frame representations are reconstructed only after the current step has been committed.<code>SimulationFrameContext</code> therefore represents one coherent snapshot of the authoritative state.</p></section><section id="frames" class="flowSection"><h2>5. Mission Context and Derived Runtime Frames</h2><p>SDF separates stable mission references from state-dependent frame representations.<code>MissionContext</code> contains mission-level references; <code>SimulationFrameContext</code> <!-- -->contains frame representations derived from the current spacecraft state.</p><div class="flowGrid"><div class="flowCard"><h3>MissionContext</h3><ul><li>Canonical landing site in MSC</li><li>Derived landing-site state in MCMF</li><li>Derived landing-site state in MCI</li><li>Landing-site ENU frame</li></ul><p>These are persistent mission references, not propagated spacecraft state.</p></div><div class="flowCard"><h3>SimulationFrameContext</h3><ul><li>MCI spacecraft state</li><li>MCMF spacecraft state</li><li>MSC latitude / longitude / altitude</li><li>ENU spacecraft state and ENU frame</li><li>LVLH spacecraft state and LVLH frame</li><li>SBF frame derived from current attitude and origin</li></ul></div></div><pre class="flowBlock"><code>Authoritative StateVector
+spacecraft::updateFrames(time)
+        ↓
+Integrity update
+        ↓
+Commit totalMass = dry mass + remaining tank masses</code></pre><p>Derived frame representations are reconstructed after kinematic propagation. Translational acceleration samples the pre-step StateVector total mass; the post-step total mass is committed before the telemetry snapshot.<code>SimulationFrameContext</code> therefore represents one coherent snapshot of the authoritative state.</p></section><section id="frames" class="flowSection"><h2>5. Mission Context and Derived Runtime Frames</h2><p>SDF separates stable mission references from state-dependent frame representations.<code>MissionContext</code> contains mission-level references; <code>SimulationFrameContext</code> <!-- -->contains frame representations derived from the current spacecraft state.</p><div class="flowGrid"><div class="flowCard"><h3>MissionContext</h3><ul><li>Canonical landing site in MSC</li><li>Derived landing-site state in MCMF</li><li>Derived landing-site state in MCI</li><li>Landing-site ENU frame</li></ul><p>These are persistent mission references, not propagated spacecraft state.</p></div><div class="flowCard"><h3>SimulationFrameContext</h3><ul><li>MCI spacecraft state</li><li>MCMF spacecraft state</li><li>MSC latitude / longitude / altitude</li><li>ENU spacecraft state and ENU frame</li><li>LVLH spacecraft state and LVLH frame</li><li>SBF frame derived from current attitude and origin</li></ul></div></div><pre class="flowBlock"><code>Authoritative StateVector
         ↓
 spacecraft::updateFrames(time)
         ↓
