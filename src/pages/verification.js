@@ -73,20 +73,20 @@ export default function VerificationOverview() {
           <h2>SDF Light Verification Progress</h2>
           <p>
             Release verification progress is tracked against the planned T03–T15 verification
-            workstream. Nine of thirteen tasks are technically complete, including the merged and locally verified T08.
+            workstream. Ten of thirteen tasks are technically complete, including the merged and locally verified T09.
           </p>
 
-          <div className="verificationProgress" aria-label="SDF Light verification progress: 69 percent">
+          <div className="verificationProgress" aria-label="SDF Light verification progress: 77 percent">
             <div className="verificationProgressHeader">
-              <strong>9 / 13 tasks complete</strong>
-              <span>69%</span>
+              <strong>10 / 13 tasks complete</strong>
+              <span>77%</span>
             </div>
             <div className="verificationProgressTrack">
-              <div className="verificationProgressFill" style={{width: '69.2%'}} />
+              <div className="verificationProgressFill" style={{width: '76.9%'}} />
             </div>
             <div className="verificationProgressFooter">
-              <span>Completed: T03, T04, T05, T06, T07, T08, T13, T14, T15</span>
-              <span>Remaining: T09–T12</span>
+              <span>Completed: T03, T04, T05, T06, T07, T08, T09, T13, T14, T15</span>
+              <span>Remaining: T10–T12</span>
             </div>
           </div>
         </section>
