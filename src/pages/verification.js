@@ -73,20 +73,20 @@ export default function VerificationOverview() {
           <h2>SDF Light Verification Progress</h2>
           <p>
             Release verification progress is tracked against the planned T03–T15 verification
-            workstream. Ten of thirteen tasks are technically complete, including the merged and locally verified T09.
+            workstream. Eleven of thirteen tasks are technically complete. All eight T10 numerical verification cases passed.
           </p>
 
-          <div className="verificationProgress" aria-label="SDF Light verification progress: 77 percent">
+          <div className="verificationProgress" aria-label="SDF Light verification progress: 85 percent">
             <div className="verificationProgressHeader">
-              <strong>10 / 13 tasks complete</strong>
-              <span>77%</span>
+              <strong>11 / 13 tasks complete</strong>
+              <span>85%</span>
             </div>
             <div className="verificationProgressTrack">
-              <div className="verificationProgressFill" style={{width: '76.9%'}} />
+              <div className="verificationProgressFill" style={{width: '84.6%'}} />
             </div>
             <div className="verificationProgressFooter">
-              <span>Completed: T03, T04, T05, T06, T07, T08, T09, T13, T14, T15</span>
-              <span>Remaining: T10–T12</span>
+              <span>Completed: T03, T04, T05, T06, T07, T08, T09, T10, T13, T14, T15</span>
+              <span>Remaining: T11, T12</span>
             </div>
           </div>
         </section>
@@ -396,6 +396,25 @@ export default function VerificationOverview() {
                 </Link>
               </div>
             </article>
+
+            <article className="verificationCard verificationCardPass">
+              <div className="verificationCardHeader">
+                <span className="verificationId">VER-NUM-001</span>
+                <span className="verificationStatus">PASS</span>
+              </div>
+              <h3>Numerical Stability and Convergence</h3>
+              <p>Eight tests measure drift, phase error and repeatability over 1,000 seconds.
+                Halving the timestep halves the position error under a ramp acceleration
+                and quarters the phase lag at constant angular velocity.</p>
+              <dl className="verificationMeta">
+                <div><dt>Domain</dt><dd>Numerical integration</dd></div>
+                <div><dt>Reference</dt><dd>Closed-form solutions</dd></div>
+                <div><dt>Execution</dt><dd>Automated / CTest</dd></div>
+              </dl>
+              <div className="verificationLinks">
+                <Link className="verificationButton" to="/verification/ver-num-001">View verification case</Link>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -404,10 +423,9 @@ export default function VerificationOverview() {
           <p>
             The current SDF Light verification baseline covers free translational motion,
             principal-axis and torque-free gyroscopic rotation, the complete implemented coordinate-frame
-            chain, and propulsion force/torque generation. These automated cases are
+            chain, propulsion force/torque generation and numerical convergence. These automated cases are
             maintained as permanent regression evidence and are executed through GoogleTest
-            and CTest. The latest maintainer-reported local acceptance run passed all 72 tests,
-            including the six VER-ROT-002 cases.
+            and CTest. The maintainer confirmed a 100% pass rate for the local T10 run.
           </p>
         </section>
 
