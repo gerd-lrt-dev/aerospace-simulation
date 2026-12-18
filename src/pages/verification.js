@@ -396,7 +396,13 @@ export default function VerificationOverview() {
                 </Link>
               </div>
             </article>
+          </div>
+        </section>
 
+        <section className="verificationSection">
+          <h2>Numerical Integration</h2>
+
+          <div className="verificationGrid">
             <article className="verificationCard verificationCardPass">
               <div className="verificationCardHeader">
                 <span className="verificationId">VER-NUM-001</span>
