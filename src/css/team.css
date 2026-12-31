@@ -439,3 +439,70 @@
 .teamSharedContact a {
   color: #5da9ff;
 }
+
+/* External contributor acknowledgments */
+.teamContributors {
+  padding: 2rem 0 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  scroll-margin-top: calc(var(--ifm-navbar-height, 60px) + 1rem);
+}
+
+.teamContributors > p {
+  max-width: 700px;
+  color: #cfcfcf;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.teamContributorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  list-style: none;
+}
+
+.teamContributorCard {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+  padding: 1.2rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+}
+
+.teamContributorCard img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.teamContributorCard h3 {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0 0 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+.teamContributorCard h3 a {
+  color: #fff;
+}
+
+.teamContributorCard p {
+  color: #cfcfcf;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 0.45rem;
+}
+
+.teamContributorPR {
+  color: #5da9ff;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
