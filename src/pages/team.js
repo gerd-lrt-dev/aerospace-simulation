@@ -3,11 +3,34 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import '../css/team.css';
 
+const contributors = [
+  {
+    username: 'ZacLou',
+    avatar: 'https://avatars.githubusercontent.com/u/97340247?v=4',
+    contribution: 'Core data-flow documentation',
+    pr: 61,
+  },
+  {
+    username: 'facelessdevhack',
+    avatar: 'https://avatars.githubusercontent.com/u/60548673?v=4',
+    contribution: 'Responsive Control Reference layout',
+    pr: 112,
+  },
+  {
+    username: 'Enrilefty',
+    avatar: 'https://avatars.githubusercontent.com/u/82078294?v=4',
+    contribution: 'Configuration mass boundary tests',
+    pr: 118,
+  },
+];
+
+const sdfRepository = 'https://github.com/gerd-lrt-dev/spaceflight-dynamics-framework';
+
 export default function Team() {
   return (
     <Layout
       title="Team | Spaceflight Dynamics Framework"
-      description="Meet the SDF core team and explore opportunities for open scientific and engineering collaboration.">
+      description="Meet the SDF core team and contributors, and explore opportunities for open scientific and engineering collaboration.">
 
       <main className="teamContainer">
 
@@ -119,6 +142,48 @@ export default function Team() {
         </section>
 
         <p className="teamSharedContact">Project contact: <a href="mailto:info@aerospace-simulation.dev">info@aerospace-simulation.dev</a></p>
+
+        <section id="contributors" className="teamContributors" aria-labelledby="contributors-heading">
+          <h2 id="contributors-heading" className="teamSectionHeading">Contributors</h2>
+
+          <p>
+            We thank everyone who has contributed to SDF. Their work helps
+            advance the framework, strengthen verification and improve its
+            technical documentation.
+          </p>
+
+          <ul className="teamContributorGrid">
+            {contributors.map(({ username, avatar, contribution, pr }) => (
+              <li key={username} className="teamContributorCard">
+                <img
+                  src={avatar}
+                  alt=""
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+                <div>
+                  <h3>
+                    <a href={`https://github.com/${username}`}>@{username}</a>
+                  </h3>
+                  <p>{contribution}</p>
+                  <a
+                    className="teamContributorPR"
+                    href={`${sdfRepository}/pull/${pr}`}
+                    aria-label={`View ${username}'s merged pull request #${pr}`}
+                  >
+                    PR #{pr} →
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <a className="teamProfileTextLink" href={`${sdfRepository}/graphs/contributors`}>
+            View contributors on GitHub →
+          </a>
+        </section>
 
         <section className="teamRecruiting">
 
