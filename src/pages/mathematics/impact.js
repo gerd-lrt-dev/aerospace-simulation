@@ -1,3 +1,4 @@
+import Link from '@docusaurus/Link';
 import React from 'react';
 import Layout from '@theme/Layout';
 import '../../css/mathematics.css';
@@ -13,6 +14,7 @@ export default function ImpactModel() {
       <main className="mathContainer">
 
         <h1>Impact & Structural Integrity Model</h1>
+        <p>Each resolved impact supplies the positive normal approach speed relative to the moving surface. Damage is applied once per impact. See <Link to="/mathematics/surface-contact">Surface Contact Dynamics</Link>.</p>
 
         <section className="mathSection">
           <p>
@@ -52,12 +54,12 @@ export default function ImpactModel() {
 
           <p>
             The impact model assumes that the translational kinetic energy
-            associated with the vertical touchdown velocity is converted into
+            associated with the normal approach speed is converted into
             structural loading during impact.
           </p>
 
           <p>
-            The vertical impact energy is computed as:
+            The normal impact energy is computed as:
           </p>
 
           <BlockMath
@@ -76,12 +78,11 @@ export default function ImpactModel() {
             <br />
             • <strong><InlineMath math={'m'} /></strong> is the current spacecraft mass [kg]
             <br />
-            • <strong><InlineMath math={'v_{impact}'} /></strong> is the vertical touchdown velocity [m/s]
+            • <strong><InlineMath math={'v_{impact}'} /></strong> is the normal approach speed [m/s]
           </p>
 
           <p>
-            This formulation ensures that both spacecraft mass and touchdown
-            velocity contribute consistently to the resulting impact severity.
+            Mass scales the impact energy. It cancels in the normalized damage ratio.
           </p>
         </section>
 
@@ -95,14 +96,11 @@ export default function ImpactModel() {
           <h2>Reference Impact Energy</h2>
 
           <p>
-            A reference impact energy is computed from the maximum allowed safe
-            landing velocity.
+            The current implementation uses safeVelocity as an energy reference.
+            Even a smaller nonzero impact reduces integrity. At the reference speed the
+            decrement is one. The threshold policy is tracked in <a href="https://github.com/gerd-lrt-dev/spaceflight-dynamics-framework/issues/107">B20</a>.
           </p>
 
-          <p>
-            This reference defines the nominal structural loading level that the
-            spacecraft is assumed to tolerate without critical damage.
-          </p>
 
           <BlockMath
             math={`
@@ -116,9 +114,9 @@ export default function ImpactModel() {
           <p>
             Where:
             <br />
-            • <strong><InlineMath math={'E_{ref}'} /></strong> is the safe reference impact energy [J]
+            • <strong><InlineMath math={'E_{ref}'} /></strong> is the reference impact energy [J]
             <br />
-            • <strong><InlineMath math={'v_{safe}'} /></strong> is the maximum safe landing velocity [m/s]
+            • <strong><InlineMath math={'v_{safe}'} /></strong> is the configured reference speed [m/s]
           </p>
         </section>
 
@@ -133,7 +131,7 @@ export default function ImpactModel() {
 
           <p>
             Structural loading is represented by a normalized impact severity
-            metric comparing actual impact energy to the safe reference energy.
+            metric comparing actual impact energy to the reference energy.
           </p>
 
           <BlockMath
@@ -168,7 +166,7 @@ export default function ImpactModel() {
 
           <p>
             Thus, values greater than one indicate that the touchdown energy
-            exceeds the predefined safe landing condition.
+            exceeds the reference energy.
           </p>
         </section>
 
@@ -225,57 +223,10 @@ export default function ImpactModel() {
           </p>
 
           <p>
-            A configurable damage scaling coefficient is introduced:
+            The same mass appears in both energy terms and cancels. The simulation subtracts
+            the full ratio D and clamps integrity after the step. Sustained support causes no further damage.
           </p>
-
-          <BlockMath
-            math={`
-              k_D
-              \\in
-              [0,1]
-            `}
-          />
-
-          <p>
-            The updated structural integrity becomes:
-          </p>
-
-          <BlockMath
-            math={`
-              I_{new}
-              =
-              I_{old}
-              -
-              k_D D
-            `}
-          />
-
-          <p>
-            To prevent invalid numerical states, the resulting value is clamped
-            to the physically meaningful interval:
-          </p>
-
-          <BlockMath
-            math={`
-              I_{new}
-              =
-              \\max
-              \\left(
-              0,
-              \\min
-              \\left(
-              1,
-              I_{old}-k_D D
-              \\right)
-              \\right)
-            `}
-          />
-
-          <p>
-            The coefficient <InlineMath math={'k_D'} /> allows tuning the
-            effective structural robustness of the spacecraft model without
-            modifying the underlying impact energy formulation.
-          </p>
+          <BlockMath math={'I_{new} = max(0, min(1, I_{old} - D))'} />
         </section>
 
         <hr />
@@ -328,7 +279,7 @@ export default function ImpactModel() {
 
           <BlockMath
             math={`
-              z \\leq 0
+              \\text{SurfaceBound}
               \\land
               I \\geq I_{structural}
             `}
@@ -336,16 +287,16 @@ export default function ImpactModel() {
 
           <p>
             The spacecraft has successfully reached the lunar surface while
-            remaining above the required structural integrity threshold.
+            meeting or exceeding the required structural integrity threshold.
           </p>
 
           <h3>Operational</h3>
 
           <BlockMath
             math={`
-              z > 0
+              \\text{FreeFlight}
               \\land
-              I > I_{structural}
+              I \\geq I_{structural}
             `}
           />
 
@@ -442,7 +393,7 @@ export default function ImpactModel() {
             <li>Energy-based impact severity estimation</li>
             <li>Deterministic low-order structural survivability model</li>
             <li>Normalized damage metric formulation</li>
-            <li>Configurable structural robustness scaling</li>
+            <li>Energy ratio evaluated per impact</li>
             <li>Discrete spacecraft state classification</li>
             <li>Real-time capable implementation</li>
           </ul>

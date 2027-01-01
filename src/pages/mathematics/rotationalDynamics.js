@@ -14,6 +14,7 @@ return ( <Layout
   <main className="mathContainer">
 
     <h1>Rotational Dynamics</h1>
+        <p>The torque equations describe free flight. Under ideal sticking contact, the vehicle co-rotates with the Moon and its body rate follows the lunar angular velocity expressed in SBF. See <Link to="/mathematics/surface-contact">Surface Contact Dynamics</Link>.</p>
 
     <section className="mathSection">
       <p>

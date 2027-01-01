@@ -14,6 +14,7 @@ export default function PhysicsModel() {
       <main className="mathContainer">
 
         <h1>Physics & Motion Model</h1>
+        <p>The equations below describe free flight. B19 sums gravity, thrust and any contact reaction in MCI before dividing by mass. The accelerometer subtracts the local gravity vector from that acceleration. See <Link to="/mathematics/surface-contact">Surface Contact Dynamics</Link>.</p>
 
         <section className="mathSection">
           <p>

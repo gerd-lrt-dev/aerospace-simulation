@@ -1,3 +1,4 @@
+import Link from '@docusaurus/Link';
 import React from 'react';
 import Layout from '@theme/Layout';
 import '../../css/mathematics.css';
@@ -12,6 +13,7 @@ export default function ThrustModel() {
 
       <main className="mathContainer">
         <h1>Thrust Model</h1>
+        <p>At touchdown, shutdown sets the thrust target to zero. The actual PT1 response can still exceed the support threshold and cause another lift-off. See <Link to="/mathematics/surface-contact">Surface Contact Dynamics</Link>.</p>
 
         <section className="mathSection">
           <p>
