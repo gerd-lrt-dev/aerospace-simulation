@@ -4,7 +4,7 @@ import Link from '@docusaurus/Link';
 import '../../css/verification.css';
 
 const repo = 'https://github.com/gerd-lrt-dev/spaceflight-dynamics-framework';
-const revision = '0cc6ddea166249d673d99e571c60182093d337ea';
+const revision = '54def3b57cc7a595713427d512e96d02c64cdfb8';
 
 // First successful B19 XML run, sampled every 50 ms.
 // Time [s], ENU Up [cm], main-engine target [N], actual thrust [N].
@@ -78,15 +78,15 @@ function TouchdownTrace() {
 
 export default function SurfaceVerification() {
   return (
-    <Layout title="VER-TRA-002 | Lunar surface contact" description="Nine regression tests for surface contact and a separate review of four lunar landing runs.">
+    <Layout title="VER-TRA-003 | Lunar surface contact" description="Nine regression tests for surface contact and a separate review of four lunar landing runs.">
       <main className="verificationContainer">
         <section className="verificationHero verificationHeroCompact">
-          <div className="verificationEyebrow">VER-TRA-002 · PASS</div>
+          <div className="verificationEyebrow">VER-TRA-003 · PASS</div>
           <h1>Lunar surface contact</h1>
           <p>Does a vehicle remain fixed to the rotating Moon after touchdown, and can it lift off again when support vanishes?</p>
           <div className="verificationLinks">
             <Link className="verificationButton secondary" to="/mathematics/surface-contact">Contact equations</Link>
-            <a className="verificationTextLink" href={repo+'/blob/'+revision+'/tests/verification/VER-TRA/VER_TRA_002_SurfaceContact.cpp'}>Test source · 0cc6dde</a>
+            <a className="verificationTextLink" href={repo+'/blob/'+revision+'/tests/verification/VER-TRA/VER_TRA_003_SurfaceContact.cpp'}>Test source · 54def3b</a>
           </div>
         </section>
         <section className="verificationSection">
@@ -105,7 +105,7 @@ export default function SurfaceVerification() {
             </tbody>
           </table>
           <p>Run the nine cases from a configured test build with GoogleTest discovery enabled.</p>
-          <pre><code>ctest --test-dir build-tests -R VER_TRA_002 --output-on-failure</code></pre>
+          <pre><code>ctest --test-dir build-tests -R VER_TRA_003 --output-on-failure</code></pre>
         </section>
         <section className="verificationSection">
           <h2>Manual telemetry from B19</h2>

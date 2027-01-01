@@ -64,7 +64,7 @@ export default function SurfaceContact() {
             surface gravity of 1.635 m/s², a supported vehicle reads about 0.166722 g at the
             equator and 0.166724 g at the poles. The impact sample retains the free-flight
             acceleration. The next supported step includes contact forces. No impact peak is inferred.</p>
-          <p><Link to="/verification/ver-tra-002">Inspect the tests and touchdown telemetry</Link>
+          <p><Link to="/verification/ver-tra-003">Inspect the tests and touchdown telemetry</Link>
             {' · '}<Link to="/simulation/data-flow#propagation">Follow the runtime sequence</Link></p>
         </section>
       </main>

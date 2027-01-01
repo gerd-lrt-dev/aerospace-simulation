@@ -122,13 +122,13 @@ export default function VerificationOverview() {
 
             <article className="verificationCard verificationCardPass">
               <div className="verificationCardHeader">
-                <span className="verificationId">VER-TRA-002</span>
+                <span className="verificationId">VER-TRA-003</span>
                 <span className="verificationStatus">PASS</span>
               </div>
               <h3>Lunar Surface Contact</h3>
               <p>Nine B19 cases cover impact, rotating surface support, propulsion authority and release under residual thrust.</p>
               <div className="verificationLinks">
-                <Link className="verificationButton" to="/verification/ver-tra-002">View tests and telemetry</Link>
+                <Link className="verificationButton" to="/verification/ver-tra-003">View tests and telemetry</Link>
                 <Link className="verificationTextLink" to="/mathematics/surface-contact">Open mathematical model</Link>
               </div>
             </article>
