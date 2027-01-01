@@ -1,3 +1,4 @@
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
@@ -18,6 +19,7 @@ function LayerLegend() {
 }
 
 export default function RuntimeDataFlow() {
+  useBrokenLinks().collectAnchor('propagation');
   return (
     <Layout
       title="Runtime Data Flow | Spaceflight Dynamics Framework"
