@@ -321,11 +321,19 @@ export default function ThrustModel() {
             target over time.
           </p>
 
-          <img
-            src="/img/math/thrust-response.png"
-            alt="Thrust response curve"
-            className="mathImage"
-          />
+          <figure className="mathFigure">
+            <img
+              src="/img/math/thrust-response.svg"
+              alt="Thrust rises to 100 N as the signed error approaches zero. The response is faster for the smaller time constant."
+              className="mathImage"
+            />
+            <figcaption style={{color: 'var(--ifm-font-color-base)'}}>
+              <strong>Figure 1 — Response to commanded thrust.</strong>{' '}
+              The analytical PT1 response to a step from 0 to 100 N is shown for two
+              example time constants, 0.2 s and 0.6 s. The right panel shows actual
+              thrust minus commanded thrust.
+            </figcaption>
+          </figure>
         </section>
 
         <section className='mathSection'>

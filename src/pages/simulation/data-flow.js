@@ -1,3 +1,4 @@
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import React from 'react';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
@@ -18,6 +19,7 @@ function LayerLegend() {
 }
 
 export default function RuntimeDataFlow() {
+  useBrokenLinks().collectAnchor('propagation');
   return (
     <Layout
       title="Runtime Data Flow | Spaceflight Dynamics Framework"
@@ -277,11 +279,11 @@ Current spacecraft attitude
         ↓
 SBF → MCI force transform
         ↓
-physics::computeAcc()
+computeExternalForces(mass)
         ↓
-BasicMoonGravityModel
+Gravity + thrust + support reaction (when bound)
         ↓
-Gravity + thrust / mass
+physics::computeAccelerationFromForces()
         ↓
 Total MCI acceleration`}</FlowBlock>
 
@@ -296,35 +298,23 @@ Total MCI acceleration`}</FlowBlock>
           <h2>4. Physics Calculation to State Propagation</h2>
 
           <p>
-            <code>spacecraft::updateMovementData()</code> coordinates dynamics and integration. The physics and
-            integrator layers compute updated quantities, while <code>spacecraft</code> commits them to the authoritative state.
+            <code>spacecraft::updateStep()</code> advances time and actuators before evaluating contact.
+            <Link to="/mathematics/surface-contact"> Surface support</Link> selects the motion model independently
+            of damage. A stationary surface start establishes contact before the first command.
           </p>
 
-          <FlowBlock>{`Authoritative StateVector
-        ↓
-spacecraft::updateMovementData()
-        ↓
-Current-attitude SBF thrust → MCI
-        ↓
-Translational acceleration
-        ↓
-EulerIntegrator
-        ↓
-MCI velocity + position
+          <FlowBlock>{`updateKinematics(dt)
+  ├─ SurfaceBound → evaluate support
+  │    ├─ positive → co-rotate position and attitude, then return
+  │    └─ otherwise → release into FreeFlight
+  └─ FreeFlight → updateMovementData(dt)
+       ├─ integrate translation and rotation
+       └─ resolveSurfaceImpact() → apply damage once if incoming
 
-SBF torque
-        ↓
-Rotational physics
-        ↓
-Angular acceleration
-        ↓
-EulerIntegrator
-        ↓
-SBF angular velocity + IB attitude
-        ↓
-StateVector commit
-        ↓
-spacecraft::updateFrames(time)`}</FlowBlock>
+updateFrames(time)
+updateSpacecraftIntegrity()
+Reset engine targets unless Operational
+Update total mass from remaining fuel`}</FlowBlock>
 
           <p>
             Derived frame representations are reconstructed only after the current step has been committed.

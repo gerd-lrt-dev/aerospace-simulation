@@ -356,6 +356,17 @@ export default function Architecture() {
               environmental/acceleration models used by the physics subsystem.
             </li>
             <li>
+              <strong>SurfaceContactModel:</strong> Computes the impact impulse and the force required
+              for sticking contact. The spacecraft owns the contact state and commits motion to its StateVector.
+              <Link to="/mathematics/surface-contact"> Model equations</Link>
+            </li>
+            <li>
+              <strong>Contact and command authority:</strong> FreeFlight and SurfaceBound select the
+              propagation method. Operational alone accepts new main-engine and RCS commands.
+              Landed, Crashed and Destroyed retain motion and telemetry while targets return to zero.
+              <Link to="/simulation/data-flow#propagation"> Step sequence</Link>
+            </li>
+            <li>
               <strong>BasicMoonGravityModel:</strong> Current lunar gravity-model
               implementation behind the translational physics interface.
             </li>

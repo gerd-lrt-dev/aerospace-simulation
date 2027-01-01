@@ -8,8 +8,8 @@ import 'katex/dist/katex.min.css';
 export default function PhysicsModel() {
   return (
     <Layout
-      title="Moonlander – Physics & Motion Model"
-      description="Mathematical and physical motion model used in the Moonlander simulation">
+      title="SDF – Physics & Motion Model"
+      description="Translational acceleration, numerical integration and accelerometer response in SDF">
 
       <main className="mathContainer">
 
@@ -17,10 +17,9 @@ export default function PhysicsModel() {
 
         <section className="mathSection">
           <p>
-            This section describes the translational motion model used in the
-            Moonlander simulation framework. The implemented model combines
-            Newtonian gravitation, thrust-induced acceleration, and discrete-time
-            numerical integration to propagate spacecraft motion.
+            The Spaceflight Dynamics Framework (SDF) computes translational acceleration
+            from the sum of the forces acting on the spacecraft. These include lunar
+            gravity, engine thrust and, during surface contact, the ground reaction.
           </p>
 
           <p>
@@ -155,13 +154,10 @@ export default function PhysicsModel() {
           <h2>Lunar Gravity Model</h2>
 
           <p>
-            The Moonlander simulation currently uses a central-body gravity
-            model based on Newtonian point-mass gravitation.
-          </p>
-
-          <p>
-            The gravitational acceleration acting on the spacecraft is computed
-            as:
+            SDF applies the expression derived above in the Moon-centered inertial
+            (MCI) frame. With the origin at the lunar center, the spacecraft’s
+            position vector gives both the direction and the distance needed to
+            evaluate local gravity at each simulation step.
           </p>
 
           <BlockMath
@@ -261,9 +257,16 @@ export default function PhysicsModel() {
           <h2>Total Translational Acceleration</h2>
 
           <p>
-            The total translational acceleration acting on the spacecraft is
-            obtained through superposition of gravitational acceleration and
-            thrust-induced acceleration.
+            Expressing all forces in MCI and dividing their sum by the current
+            spacecraft mass gives the total translational acceleration.
+          </p>
+
+          <BlockMath math={String.raw`\mathbf{a}=\mathbf{a}_{grav}+\frac{\mathbf{F}_T+\mathbf{F}_C}{m}`} />
+
+          <p>
+            <Link to="/mathematics/surface-contact">Surface Contact Dynamics</Link> describes
+            how SDF determines the contact reaction <InlineMath math={String.raw`\mathbf{F}_C`} />.
+            During flight this force vanishes, leaving gravity and thrust.
           </p>
 
           <BlockMath
@@ -303,9 +306,8 @@ export default function PhysicsModel() {
           <h2>Discrete-Time Motion Integration</h2>
 
           <p>
-            Spacecraft motion is propagated in discrete simulation steps using
-            constant-acceleration kinematic relations over one timestep
-            <InlineMath math={'\\Delta t'} />.
+            During flight, SDF treats acceleration as constant over one{' '}
+            <span style={{whiteSpace: 'nowrap'}}>time step <InlineMath math={'\\Delta t'} />.</span>
           </p>
 
           <p>
@@ -341,7 +343,7 @@ export default function PhysicsModel() {
           />
 
           <p>
-            Substituting the complete acceleration model yields:
+            Substituting the gravity and thrust terms gives the velocity update during flight.
           </p>
 
           <BlockMath

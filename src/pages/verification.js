@@ -122,6 +122,19 @@ export default function VerificationOverview() {
 
             <article className="verificationCard verificationCardPass">
               <div className="verificationCardHeader">
+                <span className="verificationId">VER-TRA-003</span>
+                <span className="verificationStatus">PASS</span>
+              </div>
+              <h3>Lunar Surface Contact</h3>
+              <p>Nine B19 cases cover impact, rotating surface support, propulsion authority and release under residual thrust.</p>
+              <div className="verificationLinks">
+                <Link className="verificationButton" to="/verification/ver-tra-003">View tests and telemetry</Link>
+                <Link className="verificationTextLink" to="/mathematics/surface-contact">Open mathematical model</Link>
+              </div>
+            </article>
+
+            <article className="verificationCard verificationCardPass">
+              <div className="verificationCardHeader">
                 <span className="verificationId">VER-ROT-001</span>
                 <span className="verificationStatus">PASS</span>
               </div>
@@ -427,7 +440,7 @@ export default function VerificationOverview() {
         <section className="verificationSection verificationCallout">
           <h2>Current Verification Baseline</h2>
           <p>
-            The current SDF Light verification baseline covers free translational motion,
+            The current SDF Light verification baseline covers free flight, rotating surface contact (B19),
             principal-axis and torque-free gyroscopic rotation, the complete implemented coordinate-frame
             chain, propulsion force/torque generation and numerical convergence. These automated cases are
             maintained as permanent regression evidence and are executed through GoogleTest
