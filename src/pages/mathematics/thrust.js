@@ -1,4 +1,3 @@
-import Link from '@docusaurus/Link';
 import React from 'react';
 import Layout from '@theme/Layout';
 import '../../css/mathematics.css';
@@ -13,7 +12,6 @@ export default function ThrustModel() {
 
       <main className="mathContainer">
         <h1>Thrust Model</h1>
-        <p>At touchdown, shutdown sets the thrust target to zero. The actual PT1 response can still exceed the support threshold and cause another lift-off. See <Link to="/mathematics/surface-contact">Surface Contact Dynamics</Link>.</p>
 
         <section className="mathSection">
           <p>
@@ -323,11 +321,19 @@ export default function ThrustModel() {
             target over time.
           </p>
 
-          <img
-            src="/img/math/thrust-response.png"
-            alt="Thrust response curve"
-            className="mathImage"
-          />
+          <figure className="mathFigure">
+            <img
+              src="/img/math/thrust-response.svg"
+              alt="Thrust rises to 100 N as the signed error approaches zero. The response is faster for the smaller time constant."
+              className="mathImage"
+            />
+            <figcaption style={{color: 'var(--ifm-font-color-base)'}}>
+              <strong>Figure 1 — Response to commanded thrust.</strong>{' '}
+              The analytical PT1 response to a step from 0 to 100 N is shown for two
+              example time constants, 0.2 s and 0.6 s. The right panel shows actual
+              thrust minus commanded thrust.
+            </figcaption>
+          </figure>
         </section>
 
         <section className='mathSection'>
